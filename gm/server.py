@@ -282,7 +282,18 @@ class GMHandler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     # ---------- 路由 ----------
+    def _local_request(self):
+        port = self.server.server_port
+        allowed = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        host = self.headers.get("Host", "")
+        if host not in allowed or self.headers.get("Origin", "http://" + host) != "http://" + host:
+            self.send_error(403)
+            return False
+        return True
+
     def do_GET(self):
+        if not self._local_request():
+            return
         u = urlparse(self.path)
         p, q = u.path, parse_qs(u.query)
         try:
@@ -290,7 +301,10 @@ class GMHandler(BaseHTTPRequestHandler):
                 return self._file("index.html", "text/html; charset=utf-8")
 
             if p == "/api/accounts":
-                return self._json(200, {"accounts": mc.list_accounts()})
+                return self._json(200, {"accounts": [
+                    {k: row[k] for k in ("uid", "phone", "ban", "user_keys")}
+                    for row in mc.list_accounts()
+                ]})
 
             if p == "/api/items":
                 if q.get('operators') == ['1']:
@@ -359,6 +373,8 @@ class GMHandler(BaseHTTPRequestHandler):
             return self._json(500, {"error": str(e)})
 
     def do_POST(self):
+        if not self._local_request():
+            return
         u = urlparse(self.path)
         p = u.path
         body = self._body()

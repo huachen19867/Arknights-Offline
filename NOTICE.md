@@ -12,6 +12,8 @@
 
 ## 数据与资料
 
+Windows 启动器按需从各自发布站获取 CPython 嵌入版、MinGit、Eclipse Temurin JDK、MySQL Community Server、Apache Maven 和 Python 依赖。它们各自的许可和声明随上游包保留。Java 侧按上述固定基线构建，启动器另行限制监听地址、关闭请求正文记录和资源下载入口。首次安装还会从 [ArknightsGameData V080](https://github.com/Kengxxiao/ArknightsGameData/tree/9aeb1e8b025ba6719a299dd915161b92a989af3e) 获取 [清单](launcher/tables.json) 所列文件。请先确认你有权使用相关材料。
+
 [路标档案馆](https://www.lubiao.wiki/) 的社区观测用于黑流地图拓扑及部分候选池。样本频率无法证明官方生成概率。[PRTS](https://prts.wiki/) 用于核对事件、敌人和收藏品文案。[ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData/tree/bee3f83c5d60590b5e1cd42b8d09d00ce3) 用于整理关卡与奖励索引。规则文件中的来源字段和校验值便于追溯。未包含完整游戏数据表或客户端素材。
 
 《明日方舟》名称、商标、角色、世界观、游戏程序和资源归相应权利人所有。涉及第三方内容时，请自行核实授权范围。项目许可证不代表第三方授予了对应内容的使用权。

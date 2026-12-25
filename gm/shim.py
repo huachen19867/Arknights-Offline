@@ -170,6 +170,14 @@ class ShimHandler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _handle(self, method: str) -> None:
+        if os.getenv("ARK_HOME"):
+            host = self.headers.get("Host", "")
+            port = self.server.server_port
+            if (host not in {f"127.0.0.1:{port}", f"localhost:{port}"}
+                    or self.headers.get("Origin") not in (None, "http://" + host)):
+                self.close_connection = True
+                self.send_error(403)
+                return
         started = time.perf_counter()
         n = int(self.headers.get('Content-Length') or 0)
         body = self.rfile.read(n) if n else None

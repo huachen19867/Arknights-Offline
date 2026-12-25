@@ -36,7 +36,7 @@ ROOT = os.path.dirname(HERE)
 
 DB = dict(
     host="127.0.0.1",
-    port=3306,
+    port=int(os.getenv("ARK_DB_PORT", "3306")),
     user=os.getenv("ARK_DB_USER", ""),
     password=os.getenv("ARK_DB_PASSWORD", ""),
     database=os.getenv("ARK_DB_DATABASE", "arknights"),
