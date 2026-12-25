@@ -25,6 +25,8 @@ $env:ARK_CLIENT_DIR = "D:\Games\Hypergryph Launcher\games\Arknights"
 
 正常启动后台时，相同检查会自动运行。可用的场景路径将供黑流金雾和熄日余径选关时只读查询。资源文件始终由原客户端管理。更新游戏后请重新启动本地后台，让它重新核对清单。
 
+若要了解本地账号由谁创建、游戏界面如何使用后台返回的数据，以及哪些功能还需要实机验证，请参阅[客户端接入思路](CLIENT.md)。
+
 ### 退出、更新和备份
 
 在启动窗口按 Enter，等窗口退出后再备份。请将 `%LOCALAPPDATA%\Arknights-Offline` 整个目录作为私密数据保存，尤其是 `mysql-data`、`local.json` 和 `app\gm`。同一 Windows 账号下解压新版源码后可继续用这份数据。删除项目 ZIP 或解压目录不会清除存档。不要单独删除 local.json 或把运行目录提交到仓库。
