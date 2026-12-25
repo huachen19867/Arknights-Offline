@@ -1,0 +1,3109 @@
+{
+  "schemaVersion": 1,
+  "evidenceOnly": true,
+  "notes": "Observed samples, not exhaustive official templates or random weights. Null type forbids assuming EMPTY. Coordinate (0,0) is valid; zone index zero is unrelated.",
+  "layouts": [
+    {
+      "id": "gold_p11",
+      "variation": "variation_7",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=11&t=27",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p11-frames/010.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 3,
+      "entrance": [
+        0,
+        1
+      ],
+      "nodes": [
+        {
+          "x": 0,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "BATTLE_ELITE",
+          "observedDisplay": "BATTLE_ELITE",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 4,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p11-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "giant_p03",
+      "variation": "variation_1",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=3&t=18",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p03-frames/007.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 3,
+      "entrance": [
+        0,
+        1
+      ],
+      "nodes": [
+        {
+          "x": 1,
+          "y": 0,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 4,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p03-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "giant_p04",
+      "variation": "variation_1",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=4&t=15",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p04-frames/006.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 3,
+      "entrance": [
+        0,
+        1
+      ],
+      "nodes": [
+        {
+          "x": 1,
+          "y": 0,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 3,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p04-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "disco_p05",
+      "variation": "variation_2",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=5&t=21",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p05-frames/008.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 2,
+      "entrance": [
+        3,
+        3
+      ],
+      "nodes": [
+        {
+          "x": 3,
+          "y": 0,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "BATTLE_ELITE",
+          "observedDisplay": "BATTLE_ELITE",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 4,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p05-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "catastrophe_p06",
+      "variation": "variation_3",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=6&t=24",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p06-frames/009.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 2,
+      "entrance": [
+        1,
+        1
+      ],
+      "nodes": [
+        {
+          "x": 0,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "BATTLE_ELITE",
+          "observedDisplay": "BATTLE_ELITE",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "INCIDENT",
+          "observedDisplay": "INCIDENT",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "BATTLE_ELITE",
+          "observedDisplay": "BATTLE_ELITE",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 5,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p06-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "stone_p07",
+      "variation": "variation_4",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=7&t=21",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p07-frames/008.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 2,
+      "entrance": [
+        1,
+        1
+      ],
+      "nodes": [
+        {
+          "x": 0,
+          "y": 0,
+          "type": "INCIDENT",
+          "observedDisplay": "INCIDENT",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": "INCIDENT",
+          "observedDisplay": "INCIDENT",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 5,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p07-frames/002.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "stone_p08",
+      "variation": "variation_4",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=8&t=30",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p08-frames/011.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 2,
+      "entrance": [
+        3,
+        3
+      ],
+      "nodes": [
+        {
+          "x": 3,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "type": null,
+          "observedDisplay": "UNKNOWN_DANGEROUS",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 4,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p08-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "blind_p09_partial",
+      "variation": "variation_5",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=9&t=15",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p09-frames/006.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": false,
+      "initialApObserved": 3,
+      "entrance": [
+        2,
+        2
+      ],
+      "nodes": [
+        {
+          "x": 0,
+          "y": 0,
+          "type": "SHOP",
+          "observedDisplay": "SHOP",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "WISH",
+          "observedDisplay": "WISH",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "INCIDENT",
+          "observedDisplay": "INCIDENT",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "INCIDENT",
+          "observedDisplay": "INCIDENT",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "BATTLE_ELITE",
+          "observedDisplay": "BATTLE_ELITE",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 4,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p09-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "blind_p09_complete",
+      "variation": "variation_5",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=9&t=15",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/blue-independent/frames/033.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 3,
+      "entrance": [
+        2,
+        3
+      ],
+      "nodes": [
+        {
+          "x": 0,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "NOT_CAPTURED",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "NOT_CAPTURED",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "NOT_CAPTURED",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "NOT_CAPTURED",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "NOT_CAPTURED",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "SHOP",
+          "observedDisplay": "SHOP",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "WISH",
+          "observedDisplay": "WISH",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": "INCIDENT",
+          "observedDisplay": "INCIDENT",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "INCIDENT",
+          "observedDisplay": "INCIDENT",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "BATTLE_ELITE",
+          "observedDisplay": "BATTLE_ELITE",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "BATTLE_NORMAL",
+          "observedDisplay": "BATTLE_NORMAL",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 4,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p09-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds",
+      "initialContentSourceFrame": "docs/recon/refs/portal-variants-20261023/p09-frames/006.jpg",
+      "geometrySource": "https://www.bilibili.com/video/BV1sheb65EnU/?t=195",
+      "geometryNotes": "Independent full cleared map proves 16 nodes and 23 edges. Its cleared EMPTY states are not copied into initial content; bottom two rows plus entrance match p09, whose missing top row is retained unknown."
+    },
+    {
+      "id": "resident_p10",
+      "variation": "variation_6",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=10&t=66",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p10-frames/023.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 3,
+      "entrance": [
+        0,
+        0
+      ],
+      "nodes": [
+        {
+          "x": 0,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": true
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "WISH",
+          "observedDisplay": "WISH",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": true
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "INCIDENT",
+          "observedDisplay": "INCIDENT",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": true
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": "INCIDENT",
+          "observedDisplay": "INCIDENT",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "BATTLE_SAVAGE",
+          "observedDisplay": "BATTLE_SAVAGE",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": true
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": true
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": true
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "type": "SHOP",
+          "observedDisplay": "SHOP",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 5,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p10-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "spiral_p12",
+      "variation": "variation_8",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=12&t=24",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p12-frames/009.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 3,
+      "entrance": [
+        0,
+        0
+      ],
+      "nodes": [
+        {
+          "x": 0,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "BATTLE_SHOP",
+          "observedDisplay": "BATTLE_SHOP",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 5,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p12-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "heart_p13",
+      "variation": "variation_9",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=13&t=21",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p13-frames/008.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 3,
+      "entrance": [
+        0,
+        1
+      ],
+      "nodes": [
+        {
+          "x": 0,
+          "y": 0,
+          "type": "WISH",
+          "observedDisplay": "WISH",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "SACRIFICE",
+          "observedDisplay": "SACRIFICE",
+          "roamingResident": false
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": "SACRIFICE",
+          "observedDisplay": "SACRIFICE",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "SACRIFICE",
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false,
+          "revealedSourceFrame": "docs/recon/refs/portal-variants-20261023/p13-frames/014.jpg"
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 3,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p13-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    },
+    {
+      "id": "heart_p14",
+      "variation": "variation_9",
+      "source": "https://www.bilibili.com/video/BV1ieg46cE8g/?p=14&t=27",
+      "sourceFrame": "docs/recon/refs/portal-variants-20261023/p14-frames/010.jpg",
+      "coordinateConvention": "integer lattice, x right, y down; arbitrary common translation",
+      "sceneSuffix": null,
+      "zoneId": null,
+      "zoneIdMappingStatus": "not captured: visual footage does not reveal server zoneId or scene suffix",
+      "completeGeometry": true,
+      "initialApObserved": 3,
+      "entrance": [
+        0,
+        1
+      ],
+      "nodes": [
+        {
+          "x": 0,
+          "y": 0,
+          "type": "WISH",
+          "observedDisplay": "WISH",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": null,
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "SACRIFICE",
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false,
+          "revealedSourceFrame": "docs/recon/refs/portal-variants-20261023/p14-frames/026.jpg"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "SACRIFICE",
+          "observedDisplay": "SACRIFICE",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "SACRIFICE",
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false,
+          "revealedSourceFrame": "docs/recon/refs/portal-variants-20261023/p14-frames/020.jpg"
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": "EMPTY",
+          "observedDisplay": "EMPTY",
+          "roamingResident": false
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "SACRIFICE",
+          "observedDisplay": "SACRIFICE",
+          "roamingResident": false
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "SACRIFICE",
+          "observedDisplay": "UNKNOWN_MYSTERIOUS",
+          "roamingResident": false,
+          "revealedSourceFrame": "docs/recon/refs/portal-variants-20261023/p14-frames/026.jpg"
+        }
+      ],
+      "edges": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "stageIds": null,
+      "contentStatus": "unknown dangerous/mysterious nodes retain null type; no guessed stage IDs",
+      "hostFloorObserved": 3,
+      "hostFloorSourceFrame": "docs/recon/refs/portal-variants-20261023/p14-frames/001.jpg",
+      "sourceTimestampNote": "3-second contact-sheet intervals; actual sampled frame may differ by up to 1.5 seconds"
+    }
+  ]
+}

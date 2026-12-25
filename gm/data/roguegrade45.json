@@ -1,0 +1,2556 @@
+{
+  "version": 1,
+  "source": {
+    "repository": "DDD27433/openbachelors-roguelike",
+    "commit": "4101e6f1c5d13869b2bc84cb76462388614f49b9",
+    "blob": "50353ac1e1c4b7d777484f3501bd7f9ec416ce07",
+    "license": "GPL-3.0",
+    "notice": "Combat-only excerpts, independently cross-checked against current topic rules. Not an official server table."
+  },
+  "themes": {
+    "rogue_4": {
+      "0": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.8
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "1": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.85
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "2": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.9
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "3": {
+        "buffs": [
+          {
+            "key": "enemy_attribute_mul",
+            "blackboard": [
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2073_skzrck"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.2
+              }
+            ]
+          },
+          {
+            "key": "char_attribute_mul",
+            "blackboard": [
+              {
+                "key": "selector.profession",
+                "valueStr": "trap"
+              },
+              {
+                "key": "selector.char",
+                "valueStr": "trap_760_skztzs"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.2
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "4": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          }
+        ],
+        "children": [
+          3
+        ]
+      },
+      "5": {
+        "buffs": [
+          {
+            "key": "char_attribute_add",
+            "blackboard": [
+              {
+                "key": "cost",
+                "value": 2
+              },
+              {
+                "key": "condition_key",
+                "valueStr": "OVERWEIGHT"
+              },
+              {
+                "key": "condition_value",
+                "valueStr": "true"
+              }
+            ]
+          }
+        ],
+        "children": [
+          3,
+          4
+        ]
+      },
+      "6": {
+        "buffs": [],
+        "children": [
+          3,
+          4,
+          5
+        ]
+      },
+      "7": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          }
+        ],
+        "children": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "8": {
+        "buffs": [],
+        "children": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "9": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "ally_damage_scale[ep_dark]"
+              },
+              {
+                "key": "ep_damage_scale",
+                "value": 1.3
+              }
+            ]
+          }
+        ],
+        "children": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "10": {
+        "buffs": [
+          {
+            "key": "level_char_limit_add",
+            "blackboard": [
+              {
+                "key": "value",
+                "value": -1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          }
+        ],
+        "children": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      },
+      "11": {
+        "buffs": [
+          {
+            "key": "char_attribute_add",
+            "blackboard": [
+              {
+                "key": "cost",
+                "value": 3
+              },
+              {
+                "key": "condition_key",
+                "valueStr": "OVERWEIGHT"
+              },
+              {
+                "key": "condition_value",
+                "valueStr": "true"
+              }
+            ]
+          }
+        ],
+        "children": [
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ]
+      },
+      "12": {
+        "buffs": [],
+        "children": [
+          3,
+          4,
+          7,
+          9,
+          10,
+          11
+        ]
+      },
+      "13": {
+        "buffs": [
+          {
+            "key": "enemy_skill_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2082_skzdd"
+              },
+              {
+                "key": "skill_name",
+                "valueStr": "SpawnToken_S2"
+              },
+              {
+                "key": "key",
+                "valueStr": "branch_id"
+              },
+              {
+                "key": "value_str",
+                "valueStr": "spawn_skzddd_hard"
+              }
+            ]
+          }
+        ],
+        "children": [
+          3,
+          4,
+          7,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "14": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_4_difficulty_buff_11"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.5
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.5
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2081_skztxs"
+              }
+            ]
+          }
+        ],
+        "children": [
+          3,
+          4,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "15": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 2
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2083_skzhg"
+              }
+            ]
+          }
+        ],
+        "children": [
+          3,
+          4,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "16": {
+        "buffs": [],
+        "children": [
+          3,
+          4,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "17": {
+        "buffs": [],
+        "children": [
+          3,
+          4,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "18": {
+        "buffs": [
+          {
+            "key": "char_attribute_mul",
+            "blackboard": [
+              {
+                "key": "atk",
+                "value": -0.2
+              },
+              {
+                "key": "condition_key",
+                "valueStr": "OVERWEIGHT"
+              },
+              {
+                "key": "condition_value",
+                "valueStr": "true"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_4_modify_sp_recover[final_scale]"
+              },
+              {
+                "key": "sp_recovery_per_sec",
+                "value": -0.2
+              },
+              {
+                "key": "selector.profession",
+                "valueStr": "warrior|sniper|tank|medic|support|caster|special|pioneer"
+              },
+              {
+                "key": "condition_key",
+                "valueStr": "OVERWEIGHT"
+              },
+              {
+                "key": "condition_value",
+                "valueStr": "true"
+              }
+            ]
+          }
+        ],
+        "children": [
+          3,
+          4,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    "rogue_5": {
+      "0": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 0.8
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.8
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "atk",
+                "value": 0.5
+              },
+              {
+                "key": "max_hp",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.5
+              },
+              {
+                "key": "atk",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "1": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 0.9
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.9
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "atk",
+                "value": 0.5
+              },
+              {
+                "key": "max_hp",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.5
+              },
+              {
+                "key": "atk",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "2": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "atk",
+                "value": 0.6
+              },
+              {
+                "key": "max_hp",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.6
+              },
+              {
+                "key": "atk",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "3": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "atk",
+                "value": 0.6
+              },
+              {
+                "key": "max_hp",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.6
+              },
+              {
+                "key": "atk",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "4": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "atk",
+                "value": 0.7
+              },
+              {
+                "key": "max_hp",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.7
+              },
+              {
+                "key": "atk",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.5
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2101_dyspll|enemy_2121_dyspl2"
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "5": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "atk",
+                "value": 0.8
+              },
+              {
+                "key": "max_hp",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.8
+              },
+              {
+                "key": "atk",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.5
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2101_dyspll|enemy_2121_dyspl2"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "6": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "atk",
+                "value": 0.9
+              },
+              {
+                "key": "max_hp",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "rogue_5_enemy_sp_zone_attri_up"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.9
+              },
+              {
+                "key": "atk",
+                "value": 1
+              },
+              {
+                "key": "def",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.5
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2101_dyspll|enemy_2121_dyspl2"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "7": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.5
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2101_dyspll|enemy_2121_dyspl2"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              }
+            ]
+          }
+        ],
+        "children": []
+      },
+      "8": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_def_down"
+              },
+              {
+                "key": "def",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_def_down"
+              },
+              {
+                "key": "def",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          }
+        ],
+        "children": [
+          7
+        ]
+      },
+      "9": {
+        "buffs": [
+          {
+            "key": "level_char_limit_add",
+            "blackboard": [
+              {
+                "key": "value",
+                "value": -1
+              }
+            ]
+          }
+        ],
+        "children": [
+          7,
+          8
+        ]
+      },
+      "10": {
+        "buffs": [
+          {
+            "key": "enemy_talent_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "talent_key",
+                "valueStr": "Possess"
+              },
+              {
+                "key": "key",
+                "valueStr": "atk"
+              },
+              {
+                "key": "value",
+                "value": -0.5
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2121_dyspl2"
+              }
+            ]
+          }
+        ],
+        "children": [
+          7,
+          8,
+          9
+        ]
+      },
+      "11": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.5
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2101_dyspll|enemy_2121_dyspl2"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              }
+            ]
+          }
+        ],
+        "children": [
+          8,
+          9,
+          10
+        ]
+      },
+      "12": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.5
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2101_dyspll|enemy_2121_dyspl2"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              }
+            ]
+          }
+        ],
+        "children": [
+          8,
+          9,
+          10
+        ]
+      },
+      "13": {
+        "buffs": [
+          {
+            "key": "char_attribute_mul",
+            "blackboard": [
+              {
+                "key": "selector.profession",
+                "valueStr": "trap"
+              },
+              {
+                "key": "selector.char",
+                "valueStr": "trap_222_rgdysm"
+              },
+              {
+                "key": "max_hp",
+                "value": 0.5
+              }
+            ]
+          },
+          {
+            "key": "enemy_skill_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "skill_name",
+                "valueStr": "ChangeYinYang"
+              },
+              {
+                "key": "key",
+                "valueStr": "hp_ratio"
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2118_dylbhm"
+              },
+              {
+                "key": "value",
+                "value": 1.5
+              }
+            ]
+          }
+        ],
+        "children": [
+          8,
+          9,
+          10,
+          12
+        ]
+      },
+      "14": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.4
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              },
+              {
+                "key": "selector.enemy_exclude",
+                "valueStr": "enemy_1196_msfyin|enemy_1196_msfyin_2|enemy_1198_msfshu|enemy_1198_msfshu_2|enemy_1200_msfjin|enemy_1200_msfjin_2|enemy_1202_msfzhi|enemy_1202_msfzhi_2|enemy_1204_msfhu|enemy_1204_msfhu_2|enemy_1206_msfpin|enemy_1206_msfpin_2|enemy_1208_msfji|enemy_1208_msfji_2|enemy_1210_msfden|enemy_1210_msfden_2|enemy_10059_cjgfod|enemy_10060_cjbfod|enemy_2121_dyspl2|enemy_2101_dyspll"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.5
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2101_dyspll|enemy_2121_dyspl2"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_damage_resistance[inf]"
+              },
+              {
+                "key": "damage_resistance",
+                "value": 0.1
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "ELITE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NORMAL"
+              }
+            ]
+          },
+          {
+            "key": "enemy_skill_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "skill_name",
+                "valueStr": "Bombard"
+              },
+              {
+                "key": "key",
+                "valueStr": "respawn_time"
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2119_dyshhj|enemy_2119_dyshhj_2"
+              },
+              {
+                "key": "value",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.5
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2119_dyshhj|enemy_2119_dyshhj_2"
+              }
+            ]
+          }
+        ],
+        "children": [
+          8,
+          9,
+          10,
+          13
+        ]
+      },
+      "15": {
+        "buffs": [
+          {
+            "key": "enemy_talent_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "talent_key",
+                "valueStr": "Possess"
+              },
+              {
+                "key": "key",
+                "valueStr": "ep_damage_ratio"
+              },
+              {
+                "key": "value",
+                "value": 0.2
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2121_dyspl2"
+              }
+            ]
+          },
+          {
+            "key": "enemy_talent_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "talent_key",
+                "valueStr": "Possess"
+              },
+              {
+                "key": "key",
+                "valueStr": "is_hard_level"
+              },
+              {
+                "key": "value",
+                "value": 1
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2121_dyspl2"
+              }
+            ]
+          },
+          {
+            "key": "enemy_talent_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "talent_key",
+                "valueStr": "Possess"
+              },
+              {
+                "key": "key",
+                "valueStr": "range_radius"
+              },
+              {
+                "key": "value",
+                "value": 0.8
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2121_dyspl2"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.5
+              },
+              {
+                "key": "selector.char",
+                "valueStr": "trap_226_dychss"
+              },
+              {
+                "key": "selector.profession",
+                "valueStr": "trap"
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NONE"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 1.5
+              },
+              {
+                "key": "selector.char",
+                "valueStr": "trap_226_dychss"
+              },
+              {
+                "key": "selector.profession",
+                "valueStr": "trap"
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "NONE"
+              }
+            ]
+          }
+        ],
+        "children": [
+          8,
+          9,
+          10,
+          13,
+          14
+        ]
+      },
+      "16": {
+        "buffs": [
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_attack_speed_down"
+              },
+              {
+                "key": "attack_speed",
+                "value": 20
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 2
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2124_dyjsfg"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_max_hp_down"
+              },
+              {
+                "key": "max_hp",
+                "value": 2
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2123_dyjsww"
+              }
+            ]
+          },
+          {
+            "key": "enemy_skill_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "skill_name",
+                "valueStr": "SummonBranchEnemy"
+              },
+              {
+                "key": "key",
+                "valueStr": "branch_id"
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2123_dyjsww"
+              },
+              {
+                "key": "value_str",
+                "valueStr": "dyjsww_summon_hard"
+              }
+            ]
+          }
+        ],
+        "children": [
+          8,
+          9,
+          10,
+          13,
+          14,
+          15
+        ]
+      },
+      "17": {
+        "buffs": [
+          {
+            "key": "enemy_skill_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "skill_name",
+                "valueStr": "SendPunchCard"
+              },
+              {
+                "key": "key",
+                "valueStr": "cnt"
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2126_dycyue"
+              },
+              {
+                "key": "value",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "key": "enemy_skill_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "skill_name",
+                "valueStr": "SendFireCard"
+              },
+              {
+                "key": "key",
+                "valueStr": "cnt"
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2127_dysuih"
+              },
+              {
+                "key": "value",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 1.2
+              },
+              {
+                "key": "selector.enemy_level_type",
+                "valueStr": "BOSS"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 2
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2130_dyswrd"
+              }
+            ]
+          },
+          {
+            "key": "global_buff_normal",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "enemy_atk_down"
+              },
+              {
+                "key": "atk",
+                "value": 2
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2131_dyfire"
+              }
+            ]
+          }
+        ],
+        "children": [
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "18": {
+        "buffs": [
+          {
+            "key": "level_hidden_group_enable",
+            "blackboard": [
+              {
+                "key": "key",
+                "valueStr": "extra_enemy"
+              }
+            ]
+          },
+          {
+            "key": "enemy_talent_blackboard_assign",
+            "blackboard": [
+              {
+                "key": "talent_key",
+                "valueStr": "MasterBlcok"
+              },
+              {
+                "key": "key",
+                "valueStr": "prob"
+              },
+              {
+                "key": "value",
+                "value": 1
+              },
+              {
+                "key": "selector.enemy",
+                "valueStr": "enemy_2126_dycyue"
+              }
+            ]
+          }
+        ],
+        "children": [
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    }
+  }
+}

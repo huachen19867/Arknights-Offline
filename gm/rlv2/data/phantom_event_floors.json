@@ -1,0 +1,184 @@
+{
+  "scene_hp_enter": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_gold_enter": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_population_enter": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_recruit1_enter": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_recruit2_enter": [
+    3,
+    4,
+    5
+  ],
+  "scene_up1_enter": [
+    2
+  ],
+  "scene_up2_enter": [
+    3,
+    4,
+    5
+  ],
+  "scene_trade1_enter": [
+    1,
+    2
+  ],
+  "scene_trade2_enter": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_trade3_enter": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_exchange_enter": [
+    4,
+    5
+  ],
+  "scene_1_enter": [
+    3,
+    4,
+    5
+  ],
+  "scene_2_enter": [
+    3,
+    4,
+    5
+  ],
+  "scene_3_enter": [
+    3,
+    4,
+    5
+  ],
+  "scene_4_enter": [
+    3,
+    4,
+    5
+  ],
+  "scene_5_enter": [
+    3,
+    4,
+    5
+  ],
+  "scene_6_enter": [
+    3,
+    4,
+    5
+  ],
+  "scene_bat1_enter": [
+    2
+  ],
+  "scene_bat2_enter": [
+    3,
+    4
+  ],
+  "scene_bat3_enter": [
+    4
+  ],
+  "scene_bat4_enter": [
+    4,
+    5
+  ],
+  "scene_t1_enter": [
+    1,
+    2
+  ],
+  "scene_t2_enter": [
+    3
+  ],
+  "scene_t3_enter": [
+    4
+  ],
+  "scene_t4_enter": [
+    5
+  ],
+  "scene_blood1_enter": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_blood2_enter": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_bottle1_enter": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_bottle2_enter": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_bottle3_enter": [
+    3,
+    4,
+    5
+  ],
+  "scene_bottle4_enter": [
+    5
+  ],
+  "scene_side1_enter": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "scene_side2_enter": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_side3_enter": [
+    4,
+    5
+  ],
+  "scene_hidden1_enter": [
+    1,
+    2,
+    3
+  ],
+  "scene_hidden2_enter": [
+    5
+  ],
+  "scene_writer1_enter": [
+    2,
+    3
+  ],
+  "scene_writer2_enter": [
+    4,
+    5
+  ]
+}

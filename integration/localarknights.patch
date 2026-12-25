@@ -1,0 +1,820 @@
+diff --git a/src/main/java/com/hypergryph/arknights/Admin.java b/src/main/java/com/hypergryph/arknights/Admin.java
+index 9533f07..1ea2a7c 100644
+--- a/src/main/java/com/hypergryph/arknights/Admin.java
++++ b/src/main/java/com/hypergryph/arknights/Admin.java
+@@ -3,6 +3,8 @@ package com.hypergryph.arknights;
+ import com.alibaba.fastjson.JSONArray;
+ import com.alibaba.fastjson.JSONObject;
++import com.hypergryph.arknights.core.function.CharPhaseResolver;
+ import com.hypergryph.arknights.core.dao.userDao;
+ import com.hypergryph.arknights.core.pojo.Account;
++import com.hypergryph.arknights.game.gacha;
+ import java.util.Date;
+ import java.util.Iterator;
+@@ -30,7 +32,15 @@ public class Admin {
+             int repeatCharId = 0;
+ 
+-            for(int j = 0; j < UserSyncData.getJSONObject("troop").getJSONObject("chars").size(); ++j) {
+-                if (UserSyncData.getJSONObject("troop").getJSONObject("chars").getJSONObject(String.valueOf(j + 1)).getString("charId").equals(randomCharId)) {
+-                    repeatCharId = j + 1;
++            for(String key : chars.keySet()) {
++                JSONObject existing = chars.getJSONObject(key);
++                if (existing != null && randomCharId.equals(existing.getString("charId"))) {
++                    try {
++                        repeatCharId = Integer.parseInt(key);
++                    } catch (NumberFormatException ex) {
++                        throw new IllegalArgumentException("Invalid character instance id: " + key, ex);
++                    }
++                    if (existing.getIntValue("instId") != repeatCharId) {
++                        throw new IllegalArgumentException("Character instance key does not match instId: " + key);
++                    }
+                     break;
+                 }
+@@ -57,5 +67,8 @@ public class Admin {
+                     new_skils.put("specializeLevel", 0);
+                     new_skils.put("completeUpgradeTime", -1);
+-                    if (skilsArray.getJSONObject(instId).getJSONObject("unlockCond").getIntValue("phase") == 0) {
++                    int unlockPhase = CharPhaseResolver.resolve(
++                            randomCharId + ".skills[" + instId + "].unlockCond.phase",
++                            skilsArray.getJSONObject(instId).getJSONObject("unlockCond").get("phase"));
++                    if (unlockPhase == 0) {
+                         new_skils.put("unlock", 1);
+                     } else {
+@@ -66,5 +79,5 @@ public class Admin {
+                 }
+ 
+-                instId = UserSyncData.getJSONObject("troop").getJSONObject("chars").size() + 1;
++                instId = gacha.allocateCharacterInstId(UserSyncData);
+                 char_data.put("instId", instId);
+                 char_data.put("charId", randomCharId);
+@@ -79,5 +92,5 @@ public class Admin {
+                 char_data.put("skills", skils);
+                 char_data.put("voiceLan", ArknightsApplication.charwordTable.getJSONObject("charDefaultTypeDict").getString(randomCharId));
+-                if (skils == new JSONArray()) {
++                if (skils.isEmpty()) {
+                     char_data.put("defaultSkillIndex", -1);
+                 } else {
+@@ -89,4 +102,6 @@ public class Admin {
+                 JSONObject charGroup;
+                 JSONObject buildingChar;
++                charGroup = new JSONObject(true);
++                char_data.put("equip", charGroup);
+                 if (ArknightsApplication.uniequipTable.containsKey("uniequip_001_" + itemId)) {
+                     charGroup = new JSONObject(true);
+@@ -108,5 +123,4 @@ public class Admin {
+ 
+                 UserSyncData.getJSONObject("troop").getJSONObject("chars").put(String.valueOf(instId), char_data);
+-                UserSyncData.getJSONObject("troop").put("curCharInstId", instId + 1);
+                 charGroup = new JSONObject(true);
+                 charGroup.put("favorPoint", 0);
+@@ -159,5 +173,5 @@ public class Admin {
+                 char_data = UserSyncData.getJSONObject("troop").getJSONObject("chars").getJSONObject(String.valueOf(repeatCharId));
+                 int potentialRank = char_data.getIntValue("potentialRank");
+-                int rarity = ArknightsApplication.characterJson.getJSONObject(randomCharId).getIntValue("rarity");
++                int rarity = ArknightsApplication.getCharRarity(randomCharId);
+                 String itemName = null;
+                 itemType = null;
+diff --git a/src/main/java/com/hypergryph/arknights/ArknightsApplication.java b/src/main/java/com/hypergryph/arknights/ArknightsApplication.java
+index 27b0a6d..19610d8 100644
+--- a/src/main/java/com/hypergryph/arknights/ArknightsApplication.java
++++ b/src/main/java/com/hypergryph/arknights/ArknightsApplication.java
+@@ -10,4 +10,5 @@ import com.hypergryph.arknights.command.ICommandSender;
+ import com.hypergryph.arknights.core.file.IOTools;
+ import com.hypergryph.arknights.core.function.randomPwd;
++import com.hypergryph.arknights.core.function.CharRarityResolver;
+ import org.apache.logging.log4j.LogManager;
+ import org.apache.logging.log4j.Logger;
+@@ -28,4 +29,7 @@ import org.springframework.core.Ordered;
+ import org.springframework.web.filter.OncePerRequestFilter;
+ import org.springframework.web.util.ContentCachingRequestWrapper;
++import org.springframework.web.context.request.RequestAttributes;
++import org.springframework.web.context.request.RequestContextHolder;
++import org.springframework.web.context.request.ServletRequestAttributes;
+ import javax.servlet.FilterChain;
+ import javax.servlet.ServletException;
+@@ -56,4 +60,5 @@ public class ArknightsApplication {
+     public static JSONObject mainStage;
+     public static JSONObject normalGachaData;
++    public static JSONObject gachaTable;
+     public static JSONObject uniequipTable;
+     public static JSONObject skinGoodList;
+@@ -126,5 +131,5 @@ public class ArknightsApplication {
+         }
+ 
+-        LOGGER.info("管理员密钥 " + serverConfig.getJSONObject("server").getString("GMKey"));
++        LOGGER.info("管理员密钥已加载；为避免泄露，不在日志中输出明文。");
+         if (userDao.tableExists("account").isEmpty()) {
+             userDao.insertTable();
+@@ -239,6 +244,18 @@ public class ArknightsApplication {
+ 
+     public static int getCharRarity(String charId) {
+-        String rarity = characterJson.getJSONObject(charId).getString("rarity");
+-        return Integer.parseInt(rarity.substring(5)) - 1;
++        if (charId == null || charId.trim().isEmpty()) {
++            throw new IllegalArgumentException("Character id is required to resolve rarity");
++        }
++        if (characterJson == null) {
++            throw new IllegalStateException("Character table is not loaded while resolving rarity for " + charId);
++        }
++
++        Object characterValue = characterJson.get(charId);
++        if (!(characterValue instanceof JSONObject)) {
++            throw new IllegalArgumentException("Character " + charId + " is missing or invalid in the character table");
++        }
++
++        JSONObject character = (JSONObject) characterValue;
++        return CharRarityResolver.resolve(charId, character.get("rarity"));
+     }
+ 
+@@ -284,4 +301,19 @@ public class ArknightsApplication {
+     // 获取 secret
+     public static String getSecretByIP(String ip) {
++        // The local shim forwards the logged-in account's secret. Resolve it
++        // per request rather than relying on an IP which can change between
++        // login and subsequent loopback/proxy requests. Direct non-loopback
++        // traffic keeps the existing IP binding behavior.
++        RequestAttributes attributes = RequestContextHolder.getRequestAttributes();
++        if (attributes instanceof ServletRequestAttributes) {
++            HttpServletRequest request = ((ServletRequestAttributes) attributes).getRequest();
++            String remote = request.getRemoteAddr();
++            if ("127.0.0.1".equals(remote) || "::1".equals(remote) || "0:0:0:0:0:0:0:1".equals(remote)) {
++                String secret = request.getHeader("secret");
++                if (secret != null && !secret.trim().isEmpty()) {
++                    return secret;
++                }
++            }
++        }
+         return IP_SECRET_MAP.get(ip);
+     }
+@@ -306,4 +338,5 @@ public class ArknightsApplication {
+         GPGoodList = IOTools.ReadJsonFile(System.getProperty("user.dir") + "/data/shop/GPGoodList.json");
+         normalGachaData = IOTools.ReadJsonFile(System.getProperty("user.dir") + "/data/normalGacha.json");
++        gachaTable = IOTools.ReadJsonFile(System.getProperty("user.dir") + "/data/excel/gacha_table.json");
+         LowGoodList = IOTools.ReadJsonFile(System.getProperty("user.dir") + "/data/shop/LowGoodList.json");
+         HighGoodList = IOTools.ReadJsonFile(System.getProperty("user.dir") + "/data/shop/HighGoodList.json");
+@@ -331,4 +364,5 @@ public class ArknightsApplication {
+         mainStage = new JSONObject();
+         normalGachaData = new JSONObject();
++        gachaTable = new JSONObject();
+         uniequipTable = new JSONObject();
+         skinGoodList = new JSONObject();
+@@ -355,3 +389,3 @@ public class ArknightsApplication {
+         };
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/src/main/java/com/hypergryph/arknights/app/api.java b/src/main/java/com/hypergryph/arknights/app/api.java
+index e568fad..34379cd 100644
+--- a/src/main/java/com/hypergryph/arknights/app/api.java
++++ b/src/main/java/com/hypergryph/arknights/app/api.java
+@@ -66,5 +66,6 @@ public class api {
+         pkg.put("file_id", "0");
+         pkg.put("sub_channel", "1");
+-        pkg.put("game_files_md5", "109903ea32fc4d71b6b9541bc0b5f9f0");
++        pkg.put("game_files_md5", ArknightsApplication.serverConfig.getOrDefault(
++                "game_files_md5", "109903ea32fc4d71b6b9541bc0b5f9f0"));
+ 
+         response.put("pkg", pkg);
+diff --git a/src/main/java/com/hypergryph/arknights/asset/official.java b/src/main/java/com/hypergryph/arknights/asset/official.java
+index a7171bf..244a9b3 100644
+--- a/src/main/java/com/hypergryph/arknights/asset/official.java
++++ b/src/main/java/com/hypergryph/arknights/asset/official.java
+@@ -10,4 +10,6 @@ import java.io.IOException;
+ import java.io.InputStream;
+ import java.net.HttpURLConnection;
++import java.net.InetAddress;
++import java.net.URI;
+ import java.net.URL;
+ import java.util.Date;
+@@ -56,4 +58,17 @@ public class official {
+             return this.export(file);
+         } else {
++            // The offline hosts override may send this official CDN back to
++            // our own TLS proxy. Refuse the fetch rather than recurse through
++            // this endpoint until the worker pool is exhausted.
++            String cdnHost = URI.create(cdnBase).getHost();
++            if ("ak.hycdn.cn".equalsIgnoreCase(cdnHost)) {
++                for (InetAddress address : InetAddress.getAllByName(cdnHost)) {
++                    if (address.isLoopbackAddress()) {
++                        LOGGER.error("官方 CDN 解析到本机，拒绝资源下载以防止请求回环: {}", fileName);
++                        response.sendError(503, "Official CDN resolves to loopback");
++                        return null;
++                    }
++                }
++            }
+             LOGGER.warn("正在下载 " + assetsHash + "/" + fileName + " from " + redirectUrl + "/" + fileName);
+             File cacheDir = new File(filePath);
+@@ -136,3 +151,3 @@ public class official {
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/src/main/java/com/hypergryph/arknights/auth/user.java b/src/main/java/com/hypergryph/arknights/auth/user.java
+index 4510689..5a4d335 100644
+--- a/src/main/java/com/hypergryph/arknights/auth/user.java
++++ b/src/main/java/com/hypergryph/arknights/auth/user.java
+@@ -120,5 +120,20 @@ public class user {
+         ArknightsApplication.LOGGER.info("[/" + clientIp + "] 用户登录 /auth/v1/token_by_phone_password");
+ 
+-        List<Account> accounts = userDao.LoginAccount(account, DigestUtils.md5DigestAsHex((password + Key).getBytes()));
++        if (account == null || account.trim().isEmpty() || password == null || password.isEmpty()) {
++            JSONObject result = new JSONObject(true);
++            result.put("status", 1);
++            result.put("msg", "Invalid account or password");
++            return result;
++        }
++        String md5Pass = DigestUtils.md5DigestAsHex((password + Key).getBytes());
++        List<Account> accounts = userDao.LoginAccount(account, md5Pass);
++
++        if (accounts.size() != 1 && userDao.queryAccountByPhone(account).isEmpty()) {
++            String secret = DigestUtils.md5DigestAsHex((account + Key).getBytes());
++            if (userDao.RegisterAccount(account, md5Pass, secret) == 1) {
++                ArknightsApplication.LOGGER.info("[/" + clientIp + "] 自动注册新账号: " + account);
++                accounts = userDao.LoginAccount(account, md5Pass);
++            }
++        }
+ 
+         if (accounts.size() != 1) {
+diff --git a/src/main/java/com/hypergryph/arknights/game/account.java b/src/main/java/com/hypergryph/arknights/game/account.java
+index 44ed512..7a0a40b 100644
+--- a/src/main/java/com/hypergryph/arknights/game/account.java
++++ b/src/main/java/com/hypergryph/arknights/game/account.java
+@@ -200,12 +200,14 @@ public class account {
+                     JSONArray listMailBox = JSONArray.parseArray(((Account) Accounts.get(0)).getMails());
+ 
+-                    for (int i = 0; i < listMailBox.size(); ++i) {
+-                        if (listMailBox.getJSONObject(i).getIntValue("state") == 0) {
+-                            if ((new Date()).getTime() / 1000L <= listMailBox.getJSONObject(i).getLongValue("expireAt")) {
+-                                UserSyncData.getJSONObject("pushFlags").put("hasGifts", 1);
+-                                break;
+-                            }
+-
+-                            listMailBox.getJSONObject(i).put("remove", 1);
++                    long mailNow = System.currentTimeMillis() / 1000L;
++                    for (int index = 0; listMailBox != null && index < listMailBox.size(); ++index) {
++                        JSONObject mail = listMailBox.getJSONObject(index);
++                        if (mail == null || mail.getIntValue("remove") != 0 || mail.getIntValue("state") != 0) {
++                            continue;
++                        }
++                        long expiry = mail.getLongValue("expireAt");
++                        if (expiry == 0 || expiry >= mailNow) {
++                            UserSyncData.getJSONObject("pushFlags").put("hasGifts", 1);
++                            break;
+                         }
+                     }
+@@ -216,5 +218,4 @@ public class account {
+                     }
+ 
+-                    userDao.setMailsData(uid, listMailBox);
+                     userDao.setUserData(uid, UserSyncData);
+                     JSONObject result = new JSONObject(true);
+diff --git a/src/main/java/com/hypergryph/arknights/game/charBuild.java b/src/main/java/com/hypergryph/arknights/game/charBuild.java
+index cce14ee..40adca8 100644
+--- a/src/main/java/com/hypergryph/arknights/game/charBuild.java
++++ b/src/main/java/com/hypergryph/arknights/game/charBuild.java
+@@ -6,4 +6,5 @@ import com.hypergryph.arknights.ArknightsApplication;
+ import com.hypergryph.arknights.core.dao.userDao;
+ import com.hypergryph.arknights.core.decrypt.Utils;
++import com.hypergryph.arknights.core.function.CharPhaseResolver;
+ import com.hypergryph.arknights.core.pojo.Account;
+ import java.text.DecimalFormat;
+@@ -82,5 +83,5 @@ public class charBuild {
+                 }
+ 
+-                rarity = ArknightsApplication.characterJson.getJSONObject(charid).getIntValue("rarity");
++                rarity = ArknightsApplication.getCharRarity(charid);
+                 itemid = "[0,100,117,134,151,168,185,202,219,236,253,270,287,304,321,338,355,372,389,406,423,440,457,474,491,508,525,542,559,574,589,605,621,637,653,669,685,701,716,724,739,749,759,770,783,804,820,836,852,888,-1]";
+                 String e_0_cost = "[0,30,36,43,50,57,65,73,81,90,99,108,118,128,138,149,160,182,206,231,258,286,315,346,378,411,446,482,520,557,595,635,677,720,764,809,856,904,952,992,1042,1086,1131,1178,1229,1294,1353,1413,1474,1572,-1]";
+@@ -603,5 +604,5 @@ public class charBuild {
+                 JSONObject inventory = new JSONObject(true);
+                 String charid = chars.getString("charId");
+-                int rarity = ArknightsApplication.characterJson.getJSONObject(String.valueOf(charid)).getIntValue("rarity");
++                int rarity = ArknightsApplication.getCharRarity(String.valueOf(charid));
+                 JSONArray phases = ArknightsApplication.characterJson.getJSONObject(String.valueOf(charid)).getJSONArray("phases");
+                 JSONArray skills = ArknightsApplication.characterJson.getJSONObject(String.valueOf(charid)).getJSONArray("skills");
+@@ -638,5 +639,5 @@ public class charBuild {
+ 
+                     for(i = 0; i < charskills.size(); ++i) {
+-                        if (charskills.getJSONObject(i).getString("skillId").equals(skills.getJSONObject(i).getString("skillId")) && skills.getJSONObject(i).getJSONObject("unlockCond").getIntValue("phase") == 1) {
++                        if (charskills.getJSONObject(i).getString("skillId").equals(skills.getJSONObject(i).getString("skillId")) && CharPhaseResolver.resolve(charId + "/" + skills.getJSONObject(i).getString("skillId"), skills.getJSONObject(i).getJSONObject("unlockCond").get("phase")) == 1) {
+                             charskills.getJSONObject(i).put("unlock", 1);
+                         }
+@@ -656,5 +657,5 @@ public class charBuild {
+ 
+                     for(i = 0; i < charskills.size(); ++i) {
+-                        if (charskills.getJSONObject(i).getString("skillId").equals(skills.getJSONObject(i).getString("skillId")) && skills.getJSONObject(i).getJSONObject("unlockCond").getIntValue("phase") == 2) {
++                        if (charskills.getJSONObject(i).getString("skillId").equals(skills.getJSONObject(i).getString("skillId")) && CharPhaseResolver.resolve(charId + "/" + skills.getJSONObject(i).getString("skillId"), skills.getJSONObject(i).getJSONObject("unlockCond").get("phase")) == 2) {
+                             charskills.getJSONObject(i).put("unlock", 1);
+                         }
+diff --git a/src/main/java/com/hypergryph/arknights/game/gacha.java b/src/main/java/com/hypergryph/arknights/game/gacha.java
+index 18fe3b2..a850091 100644
+--- a/src/main/java/com/hypergryph/arknights/game/gacha.java
++++ b/src/main/java/com/hypergryph/arknights/game/gacha.java
+@@ -9,6 +9,4 @@ import com.hypergryph.arknights.core.file.IOTools;
+ import com.hypergryph.arknights.core.pojo.Account;
+ import java.util.*;
+-import java.util.regex.Matcher;
+-import java.util.regex.Pattern;
+ import javax.servlet.http.HttpServletRequest;
+ import javax.servlet.http.HttpServletResponse;
+@@ -93,8 +91,11 @@ public class gacha {
+         // 读取用户数据
+         JSONObject userData = JSONObject.parseObject(account.getUser());
+-        JSONObject recruitSlot = userData.getJSONObject("recruit")
+-                .getJSONObject("normal")
+-                .getJSONObject("slots")
+-                .getJSONObject(String.valueOf(slotId));
++        JSONObject recruitSlot;
++        try {
++            recruitSlot = requireRecruitSlot(userData, slotId, false, System.currentTimeMillis() / 1000);
++        } catch (IllegalArgumentException ex) {
++            response.setStatus(400);
++            return createErrorResponse(400, ex.getMessage());
++        }
+ 
+         // 检查招募许可
+@@ -160,6 +161,14 @@ public class gacha {
+         JSONObject userData = JSONObject.parseObject(account.getUser());
+ 
+-        // 执行公开招募
+-        JSONObject gachaResult = performNormalGacha(userData);
++        try {
++            requireRecruitSlot(userData, slotId, true, System.currentTimeMillis() / 1000);
++        } catch (IllegalArgumentException ex) {
++            response.setStatus(400);
++            return createErrorResponse(400, ex.getMessage());
++        }
++
++        // 执行公开招募（读取槽位已选标签与时长做候选过滤；规则证据见
++        // docs/recon/公开招募名单与筛选边界-20261022.md 的 2026-10-27 补记）
++        JSONObject gachaResult = performNormalGacha(userData, slotId);
+ 
+         // 更新用户数据
+@@ -169,12 +178,5 @@ public class gacha {
+         // 构建响应
+         JSONObject result = new JSONObject();
+-        JSONObject playerDataDelta = new JSONObject();
+-        JSONObject modified = new JSONObject();
+-        modified.put("recruit", userData.getJSONObject("recruit"));
+-        modified.put("status", userData.getJSONObject("status"));
+-        modified.put("troop", userData.getJSONObject("troop"));
+-        playerDataDelta.put("modified", modified);
+-        playerDataDelta.put("deleted", new JSONObject());
+-        result.put("playerDataDelta", playerDataDelta);
++        result.put("playerDataDelta", normalGachaPlayerDataDelta(userData));
+         result.put("charGet", gachaResult);
+ 
+@@ -300,34 +302,117 @@ public class gacha {
+     }
+ 
+-    private JSONObject performNormalGacha(JSONObject userData) {
++    private JSONObject performNormalGacha(JSONObject userData, int slotId) {
+         JSONObject chars = userData.getJSONObject("troop").getJSONObject("chars");
+-        JSONObject buildingChars = userData.getJSONObject("troop").getJSONObject("building").getJSONObject("chars");
++        JSONObject buildingChars = userData.getJSONObject("building").getJSONObject("chars");
+         JSONArray availCharInfo = ArknightsApplication.normalGachaData.getJSONObject("detailInfo")
+                 .getJSONObject("availCharInfo")
+                 .getJSONArray("perAvailList");
+ 
+-        // 构建概率数组
+-        List<JSONObject> randomRankList = new ArrayList<>();
+-        for (int i = 0; i < availCharInfo.size(); i++) {
+-            JSONObject charInfo = availCharInfo.getJSONObject(i);
+-            int totalPercent = (int)(charInfo.getDoubleValue("totalPercent") * 100);
+-            int rarityRank = charInfo.getIntValue("rarityRank");
+-
+-            JSONObject rankObj = new JSONObject();
+-            rankObj.put("rarityRank", rarityRank);
+-            rankObj.put("index", i);
+-
+-            for (int j = 0; j < totalPercent; j++) {
+-                randomRankList.add(rankObj);
++        // 槽位已选标签与时长（分钟）。时长由槽位起止时间戳推导，
++        // 540 分钟 = 9 小时（与 recruitRarityTable 顶档一致）。
++        JSONObject recruitSlot = userData.getJSONObject("recruit")
++                .getJSONObject("normal").getJSONObject("slots")
++                .getJSONObject(String.valueOf(slotId));
++        java.util.Set<Integer> selectedTagIds = new java.util.HashSet<>();
++        JSONArray selectTags = recruitSlot.getJSONArray("selectTags");
++        if (selectTags != null) {
++            for (int i = 0; i < selectTags.size(); i++) {
++                selectedTagIds.add(selectTags.getJSONObject(i).getIntValue("tagId"));
++            }
++        }
++        long durationMinutes = 0;
++        long startTs = recruitSlot.getLongValue("startTs");
++        long maxFinishTs = recruitSlot.getLongValue("maxFinishTs");
++        if (maxFinishTs > startTs) {
++            durationMinutes = (maxFinishTs - startTs) / 60;
++        }
++
++        JSONObject gachaTable = ArknightsApplication.gachaTable;
++        JSONObject recruitRarityTable = gachaTable.getJSONObject("recruitRarityTable");
++        JSONObject specialTagRarityTable = gachaTable.getJSONObject("specialTagRarityTable");
++
++        // 时长上限：取不超过时长的最大档位的 rarityEnd。
++        int durationEnd = 3;
++        String bestKey = null;
++        if (recruitRarityTable != null) {
++            for (String key : recruitRarityTable.keySet()) {
++                int minutes = Integer.parseInt(key);
++                if (durationMinutes >= minutes && (bestKey == null || minutes > Integer.parseInt(bestKey))) {
++                    bestKey = key;
++                }
++            }
++            if (bestKey != null) {
++                durationEnd = recruitRarityTable.getJSONObject(bestKey).getIntValue("rarityEnd");
+             }
+         }
+ 
+-        // 随机选择
+-        Collections.shuffle(randomRankList);
+-        JSONObject selectedRank = randomRankList.get(new Random().nextInt(randomRankList.size()));
+-        JSONArray charIdList = availCharInfo.getJSONObject(selectedRank.getIntValue("index"))
+-                .getJSONArray("charIdList");
+-        Collections.shuffle(charIdList);
+-        String charId = charIdList.getString(new Random().nextInt(charIdList.size()));
++        // 星级可用性：4 星及以上需要所选标签命中该档 tagIdList（保底组结构，
++        // normalGacha perAvailList），3 星及以下默认可用；再叠加时长上限。
++        // 特殊标签 9 小时保底：tag 11 → rank5、tag 14 → rank4
++        // （specialTagRarityTable，与 PRTS「高级资深+9小时必得6星」一致）。
++        int targetRank = -1;
++        for (int rank = 5; rank >= 0; rank--) {
++            if (rank > durationEnd) continue;
++            JSONObject group = findRankGroup(availCharInfo, rank);
++            if (group == null) continue;
++            JSONArray groupTags = group.getJSONArray("tagIdList");
++            boolean available;
++            if (rank <= 2) {
++                available = true;
++            } else if (selectedTagIds.isEmpty()) {
++                available = false;
++            } else {
++                available = false;
++                for (int i = 0; i < groupTags.size(); i++) {
++                    if (selectedTagIds.contains(groupTags.getInteger(i))) {
++                        available = true;
++                        break;
++                    }
++                }
++            }
++            if (available) {
++                targetRank = rank;
++                break;
++            }
++        }
++        if (durationMinutes >= 540 && !selectedTagIds.isEmpty()) {
++            for (String specialTag : new String[]{"11", "14"}) {
++                if (selectedTagIds.contains(Integer.parseInt(specialTag))) {
++                    JSONArray ranks = specialTagRarityTable == null ? null
++                            : specialTagRarityTable.getJSONArray(specialTag);
++                    if (ranks != null && !ranks.isEmpty() && ranks.getIntValue(0) <= durationEnd) {
++                        targetRank = ranks.getIntValue(0);
++                    }
++                    break;
++                }
++            }
++        }
++        if (targetRank < 0) {
++            targetRank = Math.min(2, durationEnd);
++        }
++
++        // 在目标星级组内选干员：优先选自身标签覆盖全部已选标签的干员
++        // （官方规则，PRTS 公招计算页）；无覆盖者时回退为该组干员并在
++        // 日志说明，不再回退到低星级组。
++        JSONObject chosenGroup = findRankGroup(availCharInfo, targetRank);
++        if (chosenGroup == null) {
++            chosenGroup = findRankGroup(availCharInfo, Math.min(2, durationEnd));
++        }
++        JSONArray charIdList = chosenGroup.getJSONArray("charIdList");
++        java.util.List<String> matching = new ArrayList<>();
++        java.util.List<String> fallback = new ArrayList<>();
++        for (int i = 0; i < charIdList.size(); i++) {
++            String cid = charIdList.getString(i);
++            fallback.add(cid);
++            if (selectedTagIds.isEmpty() || charCoversTags(cid, selectedTagIds)) {
++                matching.add(cid);
++            }
++        }
++        if (matching.isEmpty()) {
++            ArknightsApplication.LOGGER.info("公招标签组合无全覆盖干员，回退为该档干员: "
++                    + selectedTagIds);
++            matching = fallback;
++        }
++        String charId = matching.get(new Random().nextInt(matching.size()));
+ 
+         // 检查是否已有该角色
+@@ -346,16 +431,6 @@ public class gacha {
+         if (isNew) {
+             // 新角色处理
+-            Pattern pattern = Pattern.compile("char_(\\d+)_");
+-            Matcher matcher = pattern.matcher(charId);
+             ArknightsApplication.LOGGER.info("rewardSId:" + charId);
+-
+-            int CharId = 0;
+-            if (matcher.find()) {
+-                CharId = Integer.parseInt(matcher.group(1));
+-                ArknightsApplication.LOGGER.info("提取到的数字是: " + CharId);
+-            } else {
+-                ArknightsApplication.LOGGER.info("未匹配到数字");
+-            }
+-            charInstId = CharId;
++            charInstId = allocateCharacterInstId(userData);
+             JSONObject newChar = createNewCharacter(charId, charInstId);
+             chars.put(String.valueOf(charInstId), newChar);
+@@ -383,5 +458,5 @@ public class gacha {
+             // 重复角色处理
+             JSONObject existingChar = chars.getJSONObject(String.valueOf(charInstId));
+-            int rarity = selectedRank.getIntValue("rarityRank");
++            int rarity = targetRank;
+             int potentialRank = existingChar.getIntValue("potentialRank");
+ 
+@@ -425,23 +500,83 @@ public class gacha {
+     }
+ 
+-    private JSONObject createNewCharacter(String charId, int instId) {
++    static JSONObject requireRecruitSlot(JSONObject userData, int slotId, boolean claiming, long now) {
++        JSONObject recruit = userData.getJSONObject("recruit");
++        JSONObject normal = recruit == null ? null : recruit.getJSONObject("normal");
++        JSONObject slots = normal == null ? null : normal.getJSONObject("slots");
++        JSONObject slot = slots == null ? null : slots.getJSONObject(String.valueOf(slotId));
++        if (slot == null) {
++            throw new IllegalArgumentException("公开招募槽位不存在");
++        }
++        int state = slot.getIntValue("state");
++        if (!claiming) {
++            if (state != 1) {
++                throw new IllegalArgumentException("公开招募槽位尚未空闲");
++            }
++        } else {
++            // State 2 runs until realFinishTs; expedited recruitment uses 3.
++            long finished = slot.getLongValue("realFinishTs");
++            if ((state != 2 && state != 3) || finished <= 0 || finished > now) {
++                throw new IllegalArgumentException("公开招募尚未完成或已经领取");
++            }
++        }
++        return slot;
++    }
+ 
+-        JSONArray skilsArray = ArknightsApplication.characterJson.getJSONObject(charId).getJSONArray("skills");
+-        JSONArray skils = new JSONArray();
+-        for (int i = 0; i < skilsArray.size(); i++) {
+-            JSONObject new_skils = new JSONObject(true);
+-            new_skils.put("skillId", skilsArray.getJSONObject(i).getString("skillId"));
+-            new_skils.put("state", 0);
+-            new_skils.put("specializeLevel", 0);
+-            new_skils.put("completeUpgradeTime", -1);
+-
+-            if (skilsArray.getJSONObject(i).getJSONObject("unlockCond").getString("phase").equals("PHASE_0")) {
+-                new_skils.put("unlock", 1);
+-            } else {
+-                new_skils.put("unlock", 0);
++    public static int allocateCharacterInstId(JSONObject userData) {
++        JSONObject troop = userData == null ? null : userData.getJSONObject("troop");
++        JSONObject chars = troop == null ? null : troop.getJSONObject("chars");
++        JSONObject building = userData == null ? null : userData.getJSONObject("building");
++        JSONObject buildingChars = building == null ? null : building.getJSONObject("chars");
++        if (troop == null || chars == null || buildingChars == null) {
++            throw new IllegalArgumentException("干员实例数据不完整，无法分配编号");
++        }
++
++        long next = 1;
++        Object storedNext = troop.get("curCharInstId");
++        if (storedNext != null) {
++            try {
++                next = Math.max(next, Long.parseLong(String.valueOf(storedNext)));
++            } catch (NumberFormatException ex) {
++                throw new IllegalArgumentException("下一个干员实例编号无效", ex);
+             }
++        }
+ 
+-            skils.add(new_skils);
++        for (JSONObject records : Arrays.asList(chars, buildingChars)) {
++            for (String key : records.keySet()) {
++                final long existing;
++                try {
++                    existing = Long.parseLong(key);
++                } catch (NumberFormatException ex) {
++                    throw new IllegalArgumentException("干员实例编号无效: " + key, ex);
++                }
++                if (existing < 0 || existing >= Integer.MAX_VALUE) {
++                    throw new IllegalArgumentException("干员实例编号超出支持范围: " + key);
++                }
++                next = Math.max(next, existing + 1);
++            }
+         }
++
++        if (next >= Integer.MAX_VALUE) {
++            throw new IllegalArgumentException("没有可用的干员实例编号");
++        }
++        int allocated = (int) next;
++        troop.put("curCharInstId", allocated + 1);
++        return allocated;
++    }
++
++    JSONObject normalGachaPlayerDataDelta(JSONObject userData) {
++        JSONObject modified = new JSONObject();
++        modified.put("recruit", userData.getJSONObject("recruit"));
++        modified.put("status", userData.getJSONObject("status"));
++        modified.put("troop", userData.getJSONObject("troop"));
++        modified.put("building", userData.getJSONObject("building"));
++        modified.put("inventory", userData.getJSONObject("inventory"));
++        JSONObject delta = new JSONObject();
++        delta.put("modified", modified);
++        delta.put("deleted", new JSONObject());
++        return delta;
++    }
++
++    private JSONObject createNewCharacter(String charId, int instId) {
+         JSONObject charData = new JSONObject();
+         charData.put("charId", charId);
+@@ -479,6 +614,6 @@ public class gacha {
+         // 设置语音语言
+         charData.put("voiceLan", "JP");
+-        charData.put("defaultSkillIndex", -1);
+-        charData.put("starMark", skils.isEmpty() ? -1 : 0);
++        charData.put("defaultSkillIndex", skills.isEmpty() ? -1 : 0);
++        charData.put("starMark", 0);
+ 
+         return charData;
+@@ -511,5 +646,71 @@ public class gacha {
+     }
+ 
+-    private void updateUserAfterNormalGacha(JSONObject userData, JSONObject gachaResult, int slotId) {
++
++    private JSONObject findRankGroup(JSONArray availCharInfo, int rank) {
++        for (int i = 0; i < availCharInfo.size(); i++) {
++            JSONObject group = availCharInfo.getJSONObject(i);
++            if (group.getIntValue("rarityRank") == rank) {
++                return group;
++            }
++        }
++        return null;
++    }
++
++    // 干员自身标签集：职业 tag（1–8）+ 位置 tag（9/10）+ tagList 名称映射
++    // gachaTags（professional/position/quality 全部按官方 gachaTags 名称对应）。
++    private boolean charCoversTags(String charId, java.util.Set<Integer> selectedTagIds) {
++        JSONObject charData = ArknightsApplication.characterJson.getJSONObject(charId);
++        if (charData == null) {
++            return false;
++        }
++        JSONObject gachaTable = ArknightsApplication.gachaTable;
++        JSONArray gachaTags = gachaTable == null ? null : gachaTable.getJSONArray("gachaTags");
++        if (gachaTags == null) {
++            return false;
++        }
++        java.util.Map<String, Integer> tagIdByName = new java.util.HashMap<>();
++        for (int i = 0; i < gachaTags.size(); i++) {
++            JSONObject tag = gachaTags.getJSONObject(i);
++            tagIdByName.put(tag.getString("tagName"), tag.getIntValue("tagId"));
++        }
++        java.util.Set<Integer> own = new java.util.HashSet<>();
++        String profession = charData.getString("profession");
++        Integer professionTag = profession == null ? null
++                : tagIdByName.get(PROFESSION_TAG_NAMES.get(profession));
++        if (professionTag != null) {
++            own.add(professionTag);
++        }
++        String position = charData.getString("position");
++        Integer positionTag = position == null ? null
++                : tagIdByName.get("MELEE".equals(position) ? "近战位" : "远程位");
++        if (positionTag != null) {
++            own.add(positionTag);
++        }
++        JSONArray tagList = charData.getJSONArray("tagList");
++        if (tagList != null) {
++            for (int i = 0; i < tagList.size(); i++) {
++                Integer tagId = tagIdByName.get(tagList.getString(i));
++                if (tagId != null) {
++                    own.add(tagId);
++                }
++            }
++        }
++        return own.containsAll(selectedTagIds);
++    }
++
++    private static final java.util.Map<String, String> PROFESSION_TAG_NAMES =
++            new java.util.HashMap<>();
++    static {
++        PROFESSION_TAG_NAMES.put("WARRIOR", "近卫干员");
++        PROFESSION_TAG_NAMES.put("SNIPER", "狙击干员");
++        PROFESSION_TAG_NAMES.put("TANK", "重装干员");
++        PROFESSION_TAG_NAMES.put("MEDIC", "医疗干员");
++        PROFESSION_TAG_NAMES.put("SUPPORT", "辅助干员");
++        PROFESSION_TAG_NAMES.put("CASTER", "术师干员");
++        PROFESSION_TAG_NAMES.put("SPECIAL", "特种干员");
++        PROFESSION_TAG_NAMES.put("PIONEER", "先锋干员");
++    }
++
++        private void updateUserAfterNormalGacha(JSONObject userData, JSONObject gachaResult, int slotId) {
+         // 重置招募位
+         JSONObject recruitSlot = userData.getJSONObject("recruit")
+@@ -630,4 +831,5 @@ public class gacha {
+         modified.put("status", status);
+         modified.put("troop", userData.getJSONObject("troop"));
++        modified.put("building", userData.getJSONObject("building"));
+         modified.put("inventory", userData.getJSONObject("inventory"));
+         modified.put("gacha", gacha);
+@@ -698,17 +900,7 @@ public class gacha {
+ 
+         // 检查是否已有角色
+-        Pattern pattern = Pattern.compile("char_(\\d+)_");
+-        Matcher matcher = pattern.matcher(charId);
+         ArknightsApplication.LOGGER.info("rewardSId:" + charId);
+-
+-        int CharId = 0;
+-        if (matcher.find()) {
+-            CharId = Integer.parseInt(matcher.group(1));
+-            ArknightsApplication.LOGGER.info("提取到的数字是: " + CharId);
+-        } else {
+-            ArknightsApplication.LOGGER.info("未匹配到数字");
+-        }
+         boolean isNew = true;
+-        int charInstId = CharId;
++        int charInstId = 0;
+         for (String key : chars.keySet()) {
+             if (chars.getJSONObject(key).getString("charId").equals(charId)) {
+@@ -727,5 +919,5 @@ public class gacha {
+         if (isNew) {
+             // 新角色处理
+-            charInstId = CharId;
++            charInstId = allocateCharacterInstId(userData);
+             JSONObject newChar = createNewCharacter(charId, charInstId);
+             chars.put(String.valueOf(charInstId), newChar);
+@@ -794,3 +986,3 @@ public class gacha {
+         return result;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/src/main/java/com/hypergryph/arknights/game/quest.java b/src/main/java/com/hypergryph/arknights/game/quest.java
+index 2de4e0b..ca1a744 100644
+--- a/src/main/java/com/hypergryph/arknights/game/quest.java
++++ b/src/main/java/com/hypergryph/arknights/game/quest.java
+@@ -231,5 +231,5 @@ public class quest {
+         JSONArray unlockStages = new JSONArray();
+         JSONArray unlockStagesObject = new JSONArray();
+-        handleStageUnlock(UserSyncData, stageId, completeState, unlockStages, unlockStagesObject, FirstClear);
++        handleStageUnlock(UserSyncData, stageId, completeState, unlockStages, unlockStagesObject, FirstClear, stageClear);
+ 
+         // 12. 发放奖励
+@@ -767,14 +767,15 @@ public class quest {
+ 
+     private void handleStageUnlock(JSONObject UserSyncData, String stageId, int completeState,
+-                                   JSONArray unlockStages, JSONArray unlockStagesObject, boolean firstClear) {
++                                   JSONArray unlockStages, JSONArray unlockStagesObject, boolean firstClear,
++                                   JSONObject stageClear) {
+         // 解锁后续关卡
+-        if (mainStage.getJSONObject(stageId).getString("next") != null) {
+-            String nextStageId = mainStage.getJSONObject(stageId).getString("next");
++        if (stageClear.getString("next") != null) {
++            String nextStageId = stageClear.getString("next");
+             addStageUnlock(UserSyncData, stageId, nextStageId, unlockStages, unlockStagesObject);
+             ArknightsApplication.LOGGER.info("nextstageId" + nextStageId);
+             if (!nextStageId.equals(stageId)
+                     && (firstClear || stageId.equals(UserSyncData.getJSONObject("status").getString("mainStageProgress")))
+-                    && (stageTable.getJSONObject(stageId).getString("stageType").equals("MAIN")
+-                    || stageTable.getString("stageType").equals("SUB"))) {
++                    && ("MAIN".equals(stageTable.getJSONObject(stageId).getString("stageType"))
++                    || "SUB".equals(stageTable.getJSONObject(stageId).getString("stageType")))) {
+                 UserSyncData.getJSONObject("status").put("mainStageProgress", nextStageId);
+             }
+@@ -782,6 +783,6 @@ public class quest {
+ 
+         // 解锁支线关卡
+-        if (mainStage.getJSONObject(stageId).getString("sub") != null) {
+-            String subStageId = mainStage.getJSONObject(stageId).getString("sub");
++        if (stageClear.getString("sub") != null) {
++            String subStageId = stageClear.getString("sub");
+             addStageUnlock(UserSyncData, stageId, subStageId, unlockStages, unlockStagesObject);
+         }
+@@ -789,11 +790,11 @@ public class quest {
+         // 三星通关解锁
+         if (completeState == 3) {
+-            if (mainStage.getJSONObject(stageId).getString("star") != null) {
+-                String starStageId = mainStage.getJSONObject(stageId).getString("star");
++            if (stageClear.getString("star") != null) {
++                String starStageId = stageClear.getString("star");
+                 addStageUnlock(UserSyncData, stageId, starStageId, unlockStages, unlockStagesObject);
+             }
+ 
+-            if (mainStage.getJSONObject(stageId).getString("hard") != null) {
+-                String hardStageId = mainStage.getJSONObject(stageId).getString("hard");
++            if (stageClear.getString("hard") != null) {
++                String hardStageId = stageClear.getString("hard");
+                 addStageUnlock(UserSyncData, stageId, hardStageId, unlockStages, unlockStagesObject);
+             }
+diff --git a/src/main/java/com/hypergryph/arknights/game/shop.java b/src/main/java/com/hypergryph/arknights/game/shop.java
+index 4895cc4..218b43b 100644
+--- a/src/main/java/com/hypergryph/arknights/game/shop.java
++++ b/src/main/java/com/hypergryph/arknights/game/shop.java
+@@ -381,5 +381,5 @@ public class shop {
+                         int pcount = UserSyncData.getJSONObject("inventory").getIntValue("p_" + CharId);
+                         UserSyncData.getJSONObject("inventory").put("p_" + CharId, 0);
+-                        int rarity = ArknightsApplication.characterJson.getJSONObject(CharId).getIntValue("rarity");
++                        int rarity = ArknightsApplication.getCharRarity(CharId);
+                         JSONObject item = new JSONObject(true);
+                         if (rarity == 0) {

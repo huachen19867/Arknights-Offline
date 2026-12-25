@@ -1,0 +1,223 @@
+{
+  "_comment": [
+    "黑流树海（rogue_6）节点类型位掩码表，数值来自公开 2.7.81 客户端 Torappu.RoguelikeEventType。",
+    "来源：tools/_dump/gacha-20261017/arknights-2.7.81-public.cs，第 99768 行起。",
+    "value 是真实客户端枚举，不需要用户手工试值。知道枚举不代表已实现该节点完整交互。",
+    "enabled 只表示随机兼容地图支持此节点；未实现动作继续关闭。",
+    "weight 为离线兼容抽样权重，不能解释为官方地图概率。",
+    "EMPTY 除固定入口外也可按离线兼容权重生成；FINAL 是固定出口。",
+    "配置缓存随代理启动读取；已进行中的楼层不会重生成。"
+  ],
+  "nodes": {
+    "BATTLE_NORMAL": {
+      "value": 1,
+      "weight": 15,
+      "enabled": true,
+      "note": "自定义随机战斗比例：普通20%、紧急80%，两项总权重保持75；不含固定节点，非官服概率"
+    },
+    "BATTLE_ELITE": {
+      "value": 2,
+      "weight": 60,
+      "enabled": true,
+      "note": "自定义随机战斗比例：普通20%、紧急80%，两项总权重保持75；不含固定节点，非官服概率"
+    },
+    "BATTLE_BOSS": {
+      "value": 4,
+      "weight": 10,
+      "enabled": true,
+      "note": "枚举已核对；当前离线兼容交互已接入"
+    },
+    "REST": {
+      "value": 16,
+      "weight": 20,
+      "enabled": true,
+      "note": "枚举已核对；当前离线兼容交互已接入"
+    },
+    "INCIDENT": {
+      "value": 32,
+      "weight": 35,
+      "enabled": true,
+      "note": "枚举已核对；按反馈提高离线兼容遭遇节点权重，非官方概率"
+    },
+    "WISH": {
+      "value": 512,
+      "weight": 20,
+      "enabled": true,
+      "note": "枚举已核对；当前离线兼容交互已接入"
+    },
+    "BATTLE_SHOP": {
+      "value": 4096,
+      "weight": 10,
+      "enabled": true,
+      "note": "枚举已核对；当前离线兼容交互已接入"
+    },
+    "EMPTY": {
+      "value": 268435456,
+      "weight": 10,
+      "enabled": true,
+      "note": "林间空地参与新楼层兼容抽样；权重10为离线策略，不是官服概率"
+    },
+    "SACRIFICE": {
+      "value": 1024,
+      "weight": 10,
+      "enabled": true,
+      "note": "II-V; native scene, sacrificeChoice, fixed same-rarity offline offers; tech 8 scrap, tech 32 second same-kind exchange"
+    },
+    "EXPEDITION": {
+      "value": 2048,
+      "weight": 10,
+      "enabled": true,
+      "note": "II-IV; tech 9; native expeditionChoice/confirmExpeditonReturn, next-zone return, no mercenary dispatch; ending branch requires verified unlock"
+    },
+    "PORTAL": {
+      "value": 8192,
+      "weight": 10,
+      "enabled": true,
+      "note": "仅IV/V层且已解锁outbuff_7时生成已接入的variation_7金雾子集；表驱动真实入口/加工品代价/3AP/战斗/回程，九节点战斗兼容拓扑不是官服原图；其他变体与完整官方拓扑未实现"
+    },
+    "DUEL": {
+      "value": 262144,
+      "weight": 10,
+      "enabled": true,
+      "note": "IV/V层普通地图可抽取；冻结ro6_duel_1/2，真实事件/原生DUEL战斗/胜负/领奖已接；权重为离线策略"
+    },
+    "STORY": {
+      "value": 32768,
+      "weight": 10,
+      "enabled": false,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "STORY_HIDDEN": {
+      "value": 65536,
+      "weight": 10,
+      "enabled": false,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "SCRAP_SHOP": {
+      "value": 2097152,
+      "weight": 10,
+      "enabled": true,
+      "note": "秘境行商，支持已接自然物购买、回收与刷新；完整培育及全部零件仍未接"
+    },
+    "DOOR": {
+      "value": 4194304,
+      "weight": 10,
+      "enabled": true,
+      "note": "III至V层成对曲折密道；仅入门耗行动力、未完成门可徒步穿越，兼容分布非官服概率"
+    },
+    "FINAL": {
+      "value": 8388608,
+      "weight": 10,
+      "enabled": false,
+      "note": "固定右上出口；完整结局机制另行实现"
+    },
+    "EVACUATE": {
+      "value": 16777216,
+      "weight": 10,
+      "enabled": false,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "EMPLOY": {
+      "value": 33554432,
+      "weight": 10,
+      "enabled": true,
+      "note": "II–V层，按本地路径距离规则生成；离线兼容权重10，独立于普通/紧急战斗权重，非官服概率"
+    },
+    "LIGHT": {
+      "value": 67108864,
+      "weight": 10,
+      "enabled": true,
+      "note": "II至V层羽瞰点；原生可见字段与首次进入+1行动力，分裂N3+扩大视野"
+    },
+    "BATTLE_SAVAGE": {
+      "value": 134217728,
+      "weight": 10,
+      "enabled": true,
+      "note": "II/IV/V层居民据点；按已知距离约束复用真实普通关卡的离线兼容生成，数量每层至多1，出现频率非官方概率；与流窜居民标记分开"
+    },
+    "NONE": {
+      "weight": 0,
+      "enabled": false,
+      "value": 0,
+      "note": "没有节点，不参与抽样"
+    },
+    "SHOP": {
+      "weight": 0,
+      "enabled": false,
+      "value": 8,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "TREASURE": {
+      "weight": 0,
+      "enabled": false,
+      "value": 64,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "ENTERTAINMENT": {
+      "weight": 0,
+      "enabled": false,
+      "value": 128,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "UNKNOWN": {
+      "weight": 0,
+      "enabled": false,
+      "value": 256,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "MISSION": {
+      "weight": 0,
+      "enabled": false,
+      "value": 16384,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "ALCHEMY": {
+      "weight": 0,
+      "enabled": false,
+      "value": 131072,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "STASHED_RECRUIT": {
+      "weight": 0,
+      "enabled": false,
+      "value": 524288,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "SPECIAL_ZONE": {
+      "weight": 0,
+      "enabled": false,
+      "value": 1048576,
+      "note": "枚举已核对；完整交互未实现，不参与随机生成"
+    },
+    "BATTLES": {
+      "weight": 0,
+      "enabled": false,
+      "value": 134217735,
+      "note": "组合筛选掩码，不是单个节点类型，不参与抽样"
+    },
+    "CHOICES": {
+      "weight": 0,
+      "enabled": false,
+      "value": 27127536,
+      "note": "组合筛选掩码，不是单个节点类型，不参与抽样"
+    },
+    "EVENTS": {
+      "weight": 0,
+      "enabled": false,
+      "value": 402521848,
+      "note": "组合筛选掩码，不是单个节点类型，不参与抽样"
+    },
+    "ALL": {
+      "weight": 0,
+      "enabled": false,
+      "value": 536739583,
+      "note": "组合筛选掩码，不是单个节点类型，不参与抽样"
+    }
+  },
+  "_source": {
+    "type": "Torappu.RoguelikeEventType",
+    "clientVersion": "2.7.81",
+    "path": "tools/_dump/gacha-20261017/arknights-2.7.81-public.cs",
+    "line": 99768
+  }
+}

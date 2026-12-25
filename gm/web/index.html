@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Arknights_mine · GM 后台</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-sub: #f7f9fc;
+    --line: #e2e7ef;
+    --line-strong: #cdd5e0;
+    --fg: #12161d;
+    --fg-soft: #2e3642;
+    --dim: #647082;
+    --ink: #14181f;
+    --acc: #e5b800;
+    --acc-soft: #fff9db;
+    --ok: #0f766e;
+    --ok-soft: #ecfdf8;
+    --cyan: #0284c7;
+    --cyan-soft: #f0f9ff;
+    --warn: #b45309;
+    --warn-soft: #fef7e6;
+    --danger: #c81e1e;
+    --danger-soft: #fff1f2;
+    --shadow: 0 2px 12px rgba(15, 23, 42, .04);
+    --shadow-lg: 0 18px 48px rgba(15, 23, 42, .14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--fg);
+    font: 14px/1.65 "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+    background:
+      linear-gradient(180deg, #ffffff 0, #ffffff 134px, var(--bg) 134px),
+      var(--bg);
+  }
+  header, nav, main {
+    max-width: 1560px;
+    margin: auto;
+    padding-inline: clamp(16px, 3vw, 48px);
+  }
+  header {
+    padding-block: 22px 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  header svg { width: 42px; height: 42px; flex: none; }
+  header h1 {
+    font-size: 21px;
+    line-height: 1.25;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--fg);
+  }
+  h1 small, .eyebrow, h2:before {
+    font: 700 11px/1.4 Consolas, "Cascadia Mono", ui-monospace, monospace;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  h1 small {
+    display: block;
+    color: var(--dim);
+    margin-bottom: 2px;
+  }
+  #hdrState {
+    margin-left: auto;
+    font: 500 12px/1.4 Consolas, ui-monospace, monospace;
+    color: var(--dim);
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+  nav {
+    display: flex;
+    gap: 6px;
+    overflow: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  nav button {
+    flex: none;
+    background: transparent;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 11px 20px;
+    color: var(--dim);
+    font-weight: 600;
+    letter-spacing: .02em;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  nav button:hover {
+    color: var(--fg);
+    background: #f8fafc;
+    border-color: transparent;
+  }
+  nav button[aria-current=true] {
+    color: var(--fg);
+    border-bottom-color: var(--ink);
+    background: linear-gradient(180deg, transparent 78%, rgba(229, 184, 0, .22) 100%);
+  }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 30%);
+    gap: 18px;
+    padding-block: 22px 36px;
+    align-items: start;
+  }
+  main > * { min-width: 0; }
+  section, dialog {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin-bottom: 0;
+    box-shadow: var(--shadow);
+  }
+  section { position: relative; }
+  section:before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 44px;
+    height: 3px;
+    background: var(--ink);
+    border-radius: 6px 0 0 0;
+  }
+  #account:before, #dispatch:before { background: var(--acc); }
+  #account, #roster, #inbox, #schedule { grid-column: 1 / -1; }
+  #account {
+    display: grid;
+    grid-template-columns: minmax(300px, 38%) 1fr;
+    gap: 0 28px;
+    padding: 18px 22px;
+  }
+  #account > div:first-child { grid-row: span 3; }
+  .eyebrow { color: var(--dim); }
+  #targetAccount { font-size: 16px; color: var(--fg); }
+  #match { margin-left: 8px; }
+  #lastOperation:empty { display: none; }
+  #lastOperation { font-size: 12px; overflow-wrap: anywhere; }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--fg);
+    margin: 0 0 14px;
+  }
+  h2:before {
+    content: attr(data-no);
+    color: var(--dim);
+    border-right: 1px solid var(--line-strong);
+    padding-right: 12px;
+  }
+  h3 { color: var(--fg); font-weight: 700; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dim);
+    margin: 10px 0 5px;
+  }
+  input[type=text], input[type=time], input[type=number], textarea, select {
+    width: 100%;
+    min-width: 0;
+    background: var(--surface-sub);
+    border: 1px solid var(--line-strong);
+    color: var(--fg);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font: inherit;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+  }
+  input[type=text]:hover, input[type=time]:hover, input[type=number]:hover, textarea:hover, select:hover {
+    border-color: #9aa7b8;
+  }
+  input[type=text]:focus, input[type=time]:focus, input[type=number]:focus, textarea:focus, select:focus {
+    background: var(--surface);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(20, 24, 31, .08);
+    outline: none;
+  }
+  input, select, textarea { accent-color: var(--ink); }
+  textarea { min-height: 68px; resize: vertical; }
+  input[type=number].qty { width: 82px; text-align: center; }
+  input[type=checkbox], input[type=radio] { width: 16px; height: 16px; vertical-align: middle; }
+  button {
+    min-width: 0;
+    background: var(--surface);
+    color: var(--fg-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 500;
+    transition: background .15s, border-color .15s, color .15s, transform .08s;
+  }
+  button:hover {
+    background: var(--surface-sub);
+    border-color: #94a3b8;
+    color: var(--fg);
+  }
+  button:active { transform: translateY(1px); }
+  button.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--acc);
+  }
+  button.primary:hover {
+    background: #272f3b;
+    border-color: #272f3b;
+    color: #ffffff;
+  }
+  button.danger {
+    background: var(--danger-soft);
+    border-color: #f5c2c7;
+    color: var(--danger);
+  }
+  button.danger:hover {
+    background: #ffe4e6;
+    border-color: #f43f5e;
+    color: #9f1239;
+  }
+  button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .grow { flex: 1; }
+  .row .grow { flex: 1 1 170px; }
+  .dim { color: var(--dim); font-size: 13px; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #eef2f7;
+    border: 1px solid #dbe3ee;
+    color: #334155;
+    font: 600 11px/1.45 Consolas, ui-monospace, monospace;
+  }
+  .pill.warn {
+    background: var(--warn-soft);
+    border-color: #f3d285;
+    color: var(--warn);
+  }
+  .items {
+    max-height: 52vh;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-top: 10px;
+    background: var(--surface);
+    scrollbar-color: #cbd5e1 #f8fafc;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid #eef2f6;
+    overflow-wrap: anywhere;
+  }
+  th {
+    color: var(--dim);
+    font-weight: 600;
+    font-size: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #f6f8fb;
+    border-bottom: 1px solid var(--line);
+  }
+  td:nth-child(2) { min-width: 96px; font-weight: 500; }
+  td code { overflow-wrap: anywhere; }
+  tr:hover td { background: #f8fafc; }
+  tr:has(:checked) td { background: var(--cyan-soft); }
+  #filters { margin: 10px 0 12px; gap: 6px; }
+  #filters button {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--surface-sub);
+    border-color: var(--line);
+    color: var(--fg-soft);
+  }
+  #filters button:hover {
+    background: #eef2f7;
+    border-color: var(--line-strong);
+  }
+  #filters button.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+  #selInfo, #preview {
+    color: var(--ok);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  #preview { padding: 12px 0; overflow-wrap: anywhere; }
+  #basket { max-height: 160px; overflow: auto; }
+  #basket .row { border-bottom: 1px solid #eef2f6; padding: 6px 0; }
+  #basket .grow { flex: 1; overflow-wrap: anywhere; }
+  #basket button { padding: 2px 9px; font-size: 12px; }
+  .modes {
+    display: flex;
+    gap: 8px;
+    background: var(--surface-sub);
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+  .modes label {
+    flex: 1;
+    text-align: center;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 9px 0;
+    margin: 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dim);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .modes label:has(:checked) {
+    background: var(--surface);
+    color: var(--fg);
+    border-color: var(--line-strong);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .06), inset 0 -2px 0 var(--acc);
+  }
+  #modeHint {
+    border-left: 3px solid var(--cyan);
+    padding: 9px 12px;
+    background: var(--cyan-soft);
+    color: #0c4a6e;
+    margin: 12px 0;
+    font-size: 13px;
+    border-radius: 0 4px 4px 0;
+  }
+  #dispatch .primary { width: 100%; font-size: 15px; padding: 10px 14px; }
+  #dispatch > .row:last-child > button { width: 100%; }
+  .rules { display: flex; flex-direction: column; gap: 8px; }
+  .rule {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 10px 12px;
+    background: var(--surface-sub);
+  }
+  .rule .t { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .rule .meta { color: var(--dim); font-size: 12px; margin-top: 3px; }
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font: 500 12px/1.4 Consolas, ui-monospace, monospace;
+  }
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--ink);
+    border-radius: 6px;
+    padding: 11px 15px;
+    max-width: min(420px, 90vw);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    z-index: 9;
+    pointer-events: none;
+  }
+  .toast.ok { border-left-color: var(--ok); }
+  .toast.err { border-left-color: var(--danger); background: var(--danger-soft); }
+  dialog {
+    width: min(440px, 94vw);
+    color: var(--fg);
+    margin: auto;
+    box-shadow: var(--shadow-lg);
+  }
+  dialog::backdrop { background: rgba(15, 23, 42, .34); backdrop-filter: blur(4px); }
+  dialog p { white-space: pre-line; overflow-wrap: anywhere; color: var(--fg-soft); }
+  dialog .row { justify-content: flex-end; margin-top: 14px; }
+  [hidden] { display: none !important; }
+  body.busy { cursor: progress; }
+  body.busy:before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--acc);
+    z-index: 12;
+    animation: pulse .65s infinite alternate;
+  }
+  @keyframes pulse { to { opacity: .25; } }
+  @media (max-width: 1060px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+    #account { display: block; }
+    #dispatch { grid-row: 3; }
+    .items { max-height: 380px; }
+  }
+  @media (max-width: 620px) {
+    header { gap: 10px; padding-block: 16px 12px; }
+    #hdrState { width: 100%; margin: 0; border-radius: 4px; }
+    nav button { padding: 10px 12px; }
+    main { gap: 12px; padding-block: 14px; }
+    section, #account { padding: 14px; }
+    .row .grow { flex-basis: 100%; }
+    #itemList table { min-width: 440px; }
+    #itemList td:nth-child(5), #itemList th:nth-child(5) { display: none; }
+    #itemList td:last-child, #itemList th:last-child { position: sticky; right: 0; background: var(--surface); }
+    #itemList th:last-child { background: #f6f8fb; }
+    .toast { bottom: 12px; right: 5vw; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#14181f" d="M24 2 47 44H1z"/><path fill="#e5b800" d="M1 41h46v3H1z"/><path fill="#ffffff" d="M17 36V22h4v4h6v-4h4v14h-5v-6h-4v6z"/></svg>
+  <h1><small>RHODES ISLAND / LOGISTICS</small>罗德岛 · 后勤终端</h1>
+  <span class="dim" id="hdrState">正在核对登录记录…</span>
+</header>
+<nav aria-label="管理模块"><button data-panel="stock" onclick="showPanel(this.dataset.panel)" aria-current="true">物资投递</button><button data-panel="roster" onclick="showPanel(this.dataset.panel)" aria-current="false">干员与时装</button><button data-panel="inbox" onclick="showPanel(this.dataset.panel)" aria-current="false">账号邮箱</button><button data-panel="schedule" onclick="showPanel(this.dataset.panel)" aria-current="false">定时规则</button></nav>
+<main>
+  <section id="account"><div><span class="eyebrow">TARGET / 目标账号</span><span class="pill" id="match"></span>
+    <div class="row">
+      <select id="uid" aria-label="目标账号" class="grow" onchange="onTargetAccountChange()"></select>
+      <button onclick="loadAccounts()">刷新</button>
+      <button onclick="showPanel('inbox')">查看邮箱</button>
+    </div>
+    </div>
+    <div id="targetAccount" style="margin-top:8px; font-weight:600" aria-live="polite">正在核对目标账号…</div>
+    <div class="dim" id="targetAccountHint">默认选择游戏最近登录的账号，手动选择后刷新不会自动切换。</div>
+    <div class="dim" id="lastOperation" style="margin-top:8px" aria-live="polite"></div>
+  </section>
+  <section id="stock">
+    <h2 data-no="01">物资目录</h2>
+    <div class="row" id="filters"></div>
+    <div class="row">
+      <input type="text" id="q" aria-label="搜索物资" class="grow" placeholder="搜索物品名 / ID（例如 源石、3003）" oninput="queueSearch()">
+      <select id="typeFilter" aria-label="物资类型" style="width:190px" onchange="chooseType(this.value)"></select>
+      <input type="number" id="bulkQty" value="1" min="1" step="1" class="qty" title="批量设置数量" oninput="updateBulkPreview(); renderItems()">
+      <button onclick="setAllQty()">批量设数量</button>
+      <span class="dim" id="bulkQtyPreview">新选物品默认 1 个</span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button onclick="selectVisible(true)">选中当前筛选结果</button>
+      <button onclick="selectVisible(false)">取消当前筛选</button>
+      <button class="primary" onclick="selectEverything()">全选普通物资</button>
+      <span class="dim" id="selInfo"></span>
+    </div>
+    <div class="items" id="itemList"></div>
+  </section>
+  <section id="dispatch">
+    <h2 data-no="02">投递指令</h2>
+    <div class="modes"><label><input type="radio" name="mode" value="grant" checked> 直接发放</label><label><input type="radio" name="mode" value="mail"> 邮箱投递</label></div>
+    <div id="modeHint" role="status"></div>
+    <div id="mailFields" hidden>
+    <label for="subject">主题</label><input type="text" id="subject" value="系统邮件">
+    <label for="content">正文</label><textarea id="content">来自罗德岛后勤部的补给。</textarea>
+    <div class="row">
+      <div class="grow"><label>发件人 ID</label><input type="text" id="sender" value="system"></div>
+      <div style="width:110px"><label>有效期(天)</label><input type="number" id="expireDays" value="30" min="1"></div>
+    </div>
+    </div>
+    <div class="row"><b class="grow" id="preview"></b><button onclick="clearSelection()">清空选择</button></div>
+    <div id="basket"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="sendButton" onclick="sendMail()">发放所选物资</button>
+      <button onclick="sendAll()">全量普通物资 · 按批量数量</button>
+    </div>
+  </section>
+  <section id="roster" hidden>
+    <h2 data-no="03">干员与养成</h2>
+    <div class="row">
+      <button class="primary" onclick="grantAllChars()">一键全干员</button>
+      <button class="primary" onclick="maxAllChars()">干员一键满练</button>
+      <label style="margin:0"><input type="checkbox" id="chkModules"> 同时把模组升至合法最高等级</label>
+      <button onclick="repairModules()">修复模组数据</button>
+      <button onclick="maxModules()">模组满级</button>
+      <button class="danger" onclick="clearModules()">模组退空</button>
+      <button onclick="pruneBadChars()">清理异常干员</button>
+      <button onclick="loadCharState()">查看可发放总数</button>
+      <button onclick="setOfflineProgress('mainline-clear')">主线全部通关</button>
+      <button onclick="setOfflineProgress('rogue-unlock')">肉鸽科技与难度全解锁</button>
+      <button onclick="supplyActivityPotential()">补齐赠送干员潜能道具</button>
+      <span class="dim" id="charInfo"></span>
+    </div>
+    <div class="dim" style="margin-top:8px">
+      全干员：把 character_table 里 <b id="charTotal">?</b> 名可发放干员（<code>char_</code> 开头，已排除 token/trap 与
+      <code>isNotObtainable</code>）补进账号，已有的跳过。<br>
+      满练：对已持有的全部干员做满精英化、满级、技能 7 级、专三、满潜、满信赖。<br>
+      操作会写入上方选定账号；完成后请回到游戏登录界面重新登录，同步最新数据。仅切换界面可能仍显示旧数据。<br>
+      模组默认不动；勾选后按每个模组的配置升至合法最高等级。「模组满级」只改模组，不改干员训练。<br>
+      「修复模组数据」保留有效模组，纠正归属与等级；「模组退空」清除全部模组，用于异常时救场。<br>
+      阿米娅只处理账号已有的形态，不会解锁尚未获得的形态。
+    </div>
+    <div style="border-top:1px solid var(--line); margin-top:12px; padding-top:10px">
+      <h3 style="font-size:14px; margin:0 0 8px">解锁时装</h3>
+      <div class="row">
+        <input type="text" id="skinQuery" class="grow" placeholder="搜索干员、时装名或 ID" oninput="renderSkins()">
+        <select id="skinOwnedFilter" style="width:130px" onchange="renderSkins()">
+          <option value="all">全部时装</option><option value="unowned">尚未拥有</option><option value="owned">已拥有</option>
+        </select>
+        <button onclick="loadSkins()">刷新时装</button>
+        <button class="primary" onclick="unlockAllSkins()">解锁全部可用时装</button>
+      </div>
+      <div class="dim" id="skinInfo" style="margin-top:6px">选择目标账号后读取合法的非默认时装。</div>
+      <div class="items" id="skinList" style="max-height:300px">
+        <table><thead><tr><th>干员</th><th>时装</th><th>ID</th><th>获取方式</th><th>状态</th></tr></thead><tbody id="skinRows"></tbody></table>
+      </div>
+      <div class="dim" style="margin-top:6px">解锁只增加时装拥有记录，已拥有记录和取得时间会保留；不会自动切换当前穿戴。完成后请重新登录游戏同步。</div>
+    </div>
+    <div style="border-top:1px solid var(--line); margin-top:12px; padding-top:10px">
+      <h3 style="font-size:14px; margin:0 0 8px">使用精二券</h3>
+      <div class="row">
+        <select id="eliteVoucherChar" class="grow" aria-label="选择使用精二券的干员" onchange="selectEliteVoucher()">
+          <option value="">请先选择目标账号</option>
+        </select>
+        <select id="eliteVoucherItem" class="grow" aria-label="适配的精二券" disabled>
+          <option value="">按干员星级匹配精二券</option>
+        </select>
+        <button onclick="loadEliteVouchers()">刷新可用券</button>
+        <button class="primary" id="useEliteVoucherButton" onclick="useEliteVoucher()" disabled>使用 1 张</button>
+      </div>
+      <div class="dim" id="eliteVoucherInfo" style="margin-top:8px">选择目标账号后加载已持有的券和适配干员。</div>
+      <div class="dim">只显示有适配券且尚未精二的已持有干员。每次消耗 1 张，升至精英二阶 1 级；完成后请在游戏内重新登录。</div>
+    </div>
+  </section>
+  <section id="inbox" hidden>
+    <h2 data-no="04">账号邮箱</h2>
+    <button onclick="loadMails()">刷新邮箱</button>
+    <div class="dim" id="mailInfo" style="margin-top:8px"></div>
+    <div class="items" id="mailBox" style="max-height:52vh; display:none">
+      <table><thead><tr><th>邮件</th><th>状态</th><th>附件</th><th>来源</th></tr></thead><tbody id="mailRows"></tbody></table>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="danger" onclick="clearMails()">清空该账号邮箱</button>
+    </div>
+  </section>
+  <section id="schedule" hidden>
+    <h2 data-no="05">每日投递规则</h2>
+    <div class="row">
+      <input type="text" id="rName" class="grow" placeholder="规则名，例如 每日合成玉">
+      <input type="time" id="rTime" value="04:00" style="width:120px">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <label style="margin:0"><input type="checkbox" id="rUids"> 发送到全部账号</label>
+      <label><input type="checkbox" id="rEnabled" checked> 启用</label>
+      <span id="ruleTarget" class="dim"></span>
+      <button id="retarget" hidden onclick="retargetRule()">改为当前账号</button>
+      <label style="margin:0"><input type="radio" name="rmode" value="grant" checked> 直接发放</label>
+      <label style="margin:0"><input type="radio" name="rmode" value="mail"> 邮箱</label>
+      <button onclick="fillRuleItemsFromSelection()">用当前勾选的物品填充</button>
+    </div>
+    <div class="dim" id="rItemsInfo" style="margin-top:6px">附件：0 种，共 0 件</div>
+    <label>主题 / 正文（留空用默认）</label>
+    <input type="text" id="rSubject" placeholder="每日补给">
+    <textarea id="rContent" placeholder="每日定时发放。" style="margin-top:6px"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" onclick="saveRule()">保存规则</button>
+      <button onclick="resetRuleForm()">清空表单</button>
+    </div>
+    <div class="rules" id="rules" style="margin-top:12px"></div>
+    <div class="dim" id="tickInfo" style="margin-top:8px"></div>
+  </section>
+</main>
+<dialog id="confirmBox"><form method="dialog"><h2 data-no="GM">确认操作</h2><p id="confirmText"></p><div class="row"><button value="cancel" autofocus>取消</button><button class="primary" value="ok">确认执行</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+let ALL_ITEMS = [], TYPES = [], SELECTED = new Map(), ROW_QTY = new Map(), ACCOUNTS = [];
+let RULES = [], EDIT_RULE_ID = null, RULE_ITEMS = [], RULE_UID = null;
+let ONLINE_UID = null, TARGET_MANUAL = false, ACCOUNTS_LOAD_ID = 0;
+let ELITE_VOUCHER_DATA = null, ELITE_VOUCHER_TARGET = '', ELITE_VOUCHER_LOAD_ID = 0, ELITE_VOUCHER_USING = false;
+let SKINS = [], SKIN_TARGET = '', SKIN_LOAD_ID = 0, SKINS_UNLOCKING = false;
+
+const byId = id => document.getElementById(id);
+let ACTIVE = 'stock', MAIL_LOAD = 0, STATE_LOAD = 0, RULE_LOAD = 0, SEARCH_TIMER, WRITING = false;
+let OPERATORS = [], pendingRequests = 0;
+const uniqueItem = type => ['CHAR', 'CHAR_SKIN'].includes(type);
+function showPanel(panel) {
+  ACTIVE = panel;
+  for (const button of document.querySelectorAll('nav button')) {
+    const active = panel === button.dataset.panel;
+    button.setAttribute('aria-current', active);
+    byId(button.dataset.panel).hidden = !active;
+  }
+  byId('dispatch').hidden = panel !== 'stock';
+  if (panel === 'inbox') loadMails();
+  if (panel === 'schedule') loadRules();
+}
+function confirmAction(message) {
+  const box = byId('confirmBox');
+  box.returnValue = 'cancel';
+  byId('confirmText').textContent = message;
+  return new Promise(resolve => {
+    box.addEventListener('close', () => resolve(box.returnValue === 'ok'), {once:true});
+    box.showModal();
+  });
+}
+function syncMode() {
+  const mail = currentMode() === 'mail';
+  byId('mailFields').hidden = !mail;
+  byId('sendButton').textContent = mail ? '发送所选附件' : '直接发放所选物资';
+  byId('modeHint').textContent = mail ? '写入邮箱，不立即入账。刷新游戏邮箱后领取附件。' : '直接写入目标账号。请重新登录游戏同步，切换界面不会刷新。';
+}
+function deliveryFields() {
+  if (currentMode() !== 'mail') return {mode:'grant'};
+  const expireDays = positiveInteger(byId('expireDays').value);
+  if (!expireDays) throw new Error('有效期必须是正整数');
+  return {mode:'mail', expireDays, subject:byId('subject').value.trim(),
+    content:byId('content').value, sender:byId('sender').value.trim() || 'system'};
+}
+function queueSearch() {
+  clearTimeout(SEARCH_TIMER);
+  SEARCH_TIMER = setTimeout(renderItems, 130);
+}
+function chooseType(type) {
+  byId('typeFilter').value = type;
+  for (const chip of byId('filters').children) chip.classList.toggle('active', chip.dataset.type === type);
+  renderItems();
+}
+function catalog() {
+  const type = byId('typeFilter').value;
+  if (type === 'CHAR') return OPERATORS;
+  if (type === 'CHAR_SKIN') return SKINS.map(skin => ({id:skin.skinId, name:skin.charName+' · '+skin.skinName, type}));
+  return ALL_ITEMS;
+}
+function clearSelection() { SELECTED.clear(); renderItems(); }
+function renderBasket(items) {
+  byId('preview').textContent = itemsPreview(items);
+  byId('sendButton').disabled = !items.length || !byId('uid').value;
+  byId('basket').replaceChildren();
+  for (const item of items) {
+    const row = document.createElement('div'), text = document.createElement('span'), remove = document.createElement('button');
+    row.className = 'row'; text.className = 'grow';
+    text.textContent = (item.name || item.id) + ' × ' + item.count;
+    remove.textContent = '移除'; remove.onclick = () => { SELECTED.delete(item.id); renderItems(); };
+    row.append(text, remove); byId('basket').append(row);
+  }
+}
+window.addEventListener('unhandledrejection', event => {
+  event.preventDefault(); toast(event.reason?.message || '操作失败，请重试', 'err');
+});
+for (const radio of document.querySelectorAll('input[name=mode]')) radio.onchange = syncMode;
+syncMode();
+
+function toast(msg, kind) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast ' + (kind || '');
+  t.style.display = 'block';
+  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 5200);
+}
+
+async function api(path, opt) {
+  const isTargetChange = opt && opt.method === 'POST' &&
+    (/^\/api\/(chars|progression)\//.test(path) || ['/api/send', '/api/send-all', '/api/mails/clear', '/api/vouchers/elite-ii/use', '/api/skins/unlock'].includes(path));
+  if (isTargetChange) {
+    const uid = JSON.parse(opt.body || '{}').uid;
+    if (!Number.isSafeInteger(uid) || uid <= 0) throw new Error('请先选择目标账号');
+    if (String(uid) !== byId('uid').value) throw new Error('目标账号已切换，请重新确认');
+  }
+  const writing = opt?.method === 'POST';
+  if (writing && WRITING) throw new Error('上一条指令仍在执行，请勿重复提交');
+  if (writing) WRITING = true;
+  pendingRequests++;
+  document.body.classList.add('busy');
+  let r, j;
+  try {
+    r = await fetch(path, opt);
+    j = await r.json();
+  } finally {
+    if (writing) WRITING = false;
+    if (!--pendingRequests) document.body.classList.remove('busy');
+  }
+  if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  if (isTargetChange && j.targetUid != null) {
+    document.getElementById('lastOperation').textContent = '最近操作：' + operationNotice(j).trim();
+  }
+  return j;
+}
+
+// ---------- 账号 ----------
+async function setOfflineProgress(action) {
+  const uid = document.getElementById('uid').value;
+  if (!uid) return toast('请先选择目标账号', 'err');
+  const label = action === 'mainline-clear' ? '将全部主线标为通关（保留回放，不补发奖励）' : '解锁各主题科技与配置中实际存在的难度（最高N18，保留历史成绩）';
+  if (!await confirmAction(accountLabel(uid) + '：' + label + '？')) return;
+  try {
+    const j = await api('/api/progression/' + action, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({uid:Number(uid)})});
+    toast('已完成：' + label + moduleBackupNotice(j) + operationNotice(j, uid), 'ok');
+  } catch (e) { toast('进度修改失败：' + e.message, 'err'); }
+}
+
+async function supplyActivityPotential() {
+  const uid = document.getElementById('uid').value;
+  if (!uid) return toast('请先选择目标账号', 'err');
+  if (!await confirmAction('为 ' + accountLabel(uid) + ' 按剩余潜能补齐表格明确映射的活动专属道具？不会自动提升潜能。')) return;
+  try {
+    const j = await api('/api/chars/potential-materials', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({uid:Number(uid)})});
+    toast('已补齐：' + JSON.stringify(j.supplied) + moduleBackupNotice(j) + operationNotice(j, uid), 'ok');
+  } catch (e) { toast('补齐失败：' + e.message, 'err'); }
+}
+
+function accountLabel(uid) {
+  const account = ACCOUNTS.find(a => String(a.uid) === String(uid));
+  return (account && account.phone ? account.phone + ' · ' : '') + 'uid ' + uid;
+}
+
+function onTargetAccountChange() {
+  TARGET_MANUAL = true;
+  renderTargetAccount();
+}
+
+function renderTargetAccount() {
+  const uid = document.getElementById('uid').value;
+  document.getElementById('targetAccount').textContent = uid ? '本次目标：' + accountLabel(uid) : '本次目标：尚未选择账号';
+  const hint = document.getElementById('targetAccountHint');
+  if (byId('mailBox').dataset.uid !== uid) {
+    ++MAIL_LOAD;
+    byId('mailBox').dataset.uid = uid;
+    byId('mailBox').style.display = 'none';
+    byId('mailInfo').textContent = '';
+    byId('mailRows').replaceChildren();
+    if (ACTIVE === 'inbox') loadMails();
+    if (byId('typeFilter').value === 'CHAR_SKIN') queueSearch();
+  }
+  byId('sendButton').disabled = !uid || !SELECTED.size;
+  const mismatch = uid && ONLINE_UID != null && String(uid) !== String(ONLINE_UID);
+  const matched = uid && ONLINE_UID != null && !mismatch;
+  byId('match').className = matched ? 'pill' : 'pill warn';
+  byId('match').textContent = !uid ? '待选择' : matched ? '最近登录一致' : mismatch ? 'UID 不一致' : '登录未知';
+  hint.style.color = mismatch || !uid ? 'var(--warn)' : '';
+  if (!uid) hint.textContent = '请选择目标账号；不会默认操作账号列表的第一项。';
+  else if (ONLINE_UID == null) hint.textContent = '游戏最近登录账号未知，请核对游戏内 UID；刷新会保留手动选择。';
+  else if (mismatch) hint.textContent = '与游戏最近登录账号 ' + accountLabel(ONLINE_UID) + ' 不同；本次操作仍只作用于上方目标。';
+  else hint.textContent = '最近登录记录不代表实时在线。直发请重登，邮件请刷新邮箱。';
+  if (ELITE_VOUCHER_TARGET !== uid) {
+    resetEliteVouchers(uid);
+    if (uid) loadEliteVouchers();
+  }
+  if (SKIN_TARGET !== uid) {
+    resetSkins(uid);
+    if (uid) loadSkins();
+  }
+}
+
+function operationNotice(result, fallbackUid) {
+  const uid = result.targetUid ?? fallbackUid;
+  let text = uid != null ? '\n实际目标：' + accountLabel(uid) : '';
+  if (result.onlineUid != null && String(uid) !== String(result.onlineUid)) {
+    text += '\n与游戏最近登录账号 ' + accountLabel(result.onlineUid) + ' 不同。';
+  }
+  return text + (result.syncMessage ? '\n' + result.syncMessage : '');
+}
+
+async function loadAccounts() {
+  const requestId = ++ACCOUNTS_LOAD_ID;
+  const j = await api('/api/accounts');
+  if (requestId !== ACCOUNTS_LOAD_ID) return;
+  ACCOUNTS = j.accounts || [];
+  const sel = document.getElementById('uid');
+  const previous = sel.value;
+  sel.replaceChildren(new Option('请选择目标账号', ''), ...ACCOUNTS.map(a =>
+    new Option(accountLabel(a.uid) + (a.ban ? ' (封禁)' : ''), String(a.uid))));
+  sel.value = ACCOUNTS.some(a => String(a.uid) === previous) ? previous : '';
+  renderTargetAccount();
+  await loadState();
+}
+
+async function loadState() {
+  const request = ++STATE_LOAD;
+  try {
+    const j = await api('/api/state');
+    if (request !== STATE_LOAD) return;
+    ONLINE_UID = j.player && j.player.uid != null ? j.player.uid : null;
+    const sel = document.getElementById('uid');
+    if (!TARGET_MANUAL && ONLINE_UID != null && ACCOUNTS.some(a => String(a.uid) === String(ONLINE_UID))) {
+      sel.value = String(ONLINE_UID);
+    }
+    document.getElementById('hdrState').textContent =
+      '游戏最近登录账号 uid=' + (ONLINE_UID ?? '未知') +
+      ' · 定时器 ' + (j.lastTick && j.lastTick.at ? j.lastTick.at : '待触发');
+  } catch (e) {
+    if (request !== STATE_LOAD) return;
+    ONLINE_UID = null;
+    document.getElementById('hdrState').textContent = '无法读取游戏最近登录账号，请核对目标 UID';
+  }
+  renderTargetAccount();
+}
+
+// ---------- 物品 ----------
+async function loadItems() {
+  const j = await api('/api/items');
+  ALL_ITEMS = j.items || []; TYPES = j.types || [];
+  byId('typeFilter').replaceChildren(new Option('全部普通物资',''), ...[...TYPES,'CHAR','CHAR_SKIN'].map(type=>new Option(type,type)));
+  const groups = {'全部物资':'','材料':'MATERIAL','龙门币':'GOLD','合成玉':'DIAMOND_SHD','源石':'DIAMOND','干员':'CHAR','时装':'CHAR_SKIN'};
+  for (const [label,type] of Object.entries(groups)) {
+    const button = document.createElement('button');
+    button.dataset.type = type; button.textContent = label; button.onclick = () => chooseType(type);
+    byId('filters').append(button);
+  }
+  chooseType('');
+  OPERATORS = (await api('/api/items?operators=1')).items;
+  if (byId('typeFilter').value === 'CHAR') renderItems();
+}
+
+function filtered() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const t = document.getElementById('typeFilter').value;
+  return catalog().filter(i =>
+    (!t || i.type === t) &&
+    (!q || String(i.name||'').toLowerCase().includes(q) || i.id.toLowerCase().includes(q)));
+}
+
+function renderItems() {
+  const list = filtered();
+  const shown = list.slice(0, 600);
+  document.getElementById('itemList').innerHTML =
+    '<table><thead><tr><th style="width:34px">选</th><th>名称</th><th>ID</th><th>类型</th><th>稀有</th><th style="width:90px">数量</th></tr></thead><tbody>' +
+    (shown.length ? '' : '<tr><td colspan="6">暂无匹配结果，请检查账号、分类或搜索词。</td></tr>') + shown.map(i => {
+      const s = SELECTED.get(i.id);
+      return `<tr data-id="${escapeHtml(i.id)}">
+        <td><input type="checkbox" aria-label="选择 ${escapeHtml(i.name)}" ${s ? 'checked' : ''} onchange="toggle(this.closest('tr').dataset.id, this.checked, this.closest('tr').querySelector('.qty').value, this)"></td>
+        <td>${escapeHtml(i.name || '(无名)')}</td><td class="dim">${escapeHtml(i.id)}</td>
+        <td><span class="pill">${escapeHtml(i.type)}</span></td><td class="dim">${(i.rarity||'').replace('TIER_','')}</td>
+        <td><input class="qty" aria-label="${escapeHtml(i.name)} 数量" type="number" min="1" step="1" ${uniqueItem(i.type) ? 'readonly' : ''} value="${uniqueItem(i.type) ? 1 : s ? s.count : (ROW_QTY.get(i.id) ?? positiveInteger(document.getElementById('bulkQty').value) ?? '')}"
+                   onchange="setQty(this.closest('tr').dataset.id, this.value, this)"></td>
+      </tr>`;
+    }).join('') + '</tbody></table>' +
+    (list.length > shown.length ? `<div class="dim" style="padding:8px">仅显示前 600 条，共 ${list.length} 条，请用搜索缩小范围。</div>` : '');
+  updateSelInfo();
+}
+
+function positiveInteger(value) {
+  const n = Number(value);
+  return Number.isSafeInteger(n) && n > 0 && n <= 2147483647 ? n : null;
+}
+function quantityTotal(items) {
+  return items.reduce((sum, item) => {
+    const count = item.count === undefined ? 1 : item.count;
+    return sum + BigInt(positiveInteger(count) ?? 0);
+  }, 0n).toString();
+}
+function itemsPreview(items) {
+  if (items.some(item => positiveInteger(item.count === undefined ? 1 : item.count) === null)) {
+    return `${items.length} 种，数量无效`;
+  }
+  return `${items.length} 种，共 ${quantityTotal(items)} 件`;
+}
+function readBulkQty() {
+  const qty = positiveInteger(document.getElementById('bulkQty').value);
+  if (qty === null) toast('数量必须是正整数', 'err');
+  return qty;
+}
+function updateBulkPreview() {
+  const qty = positiveInteger(document.getElementById('bulkQty').value);
+  document.getElementById('bulkQtyPreview').textContent = qty === null
+    ? '数量必须是正整数' : `新选物品默认 ${qty} 个；批量设数量会覆盖已选项`;
+}
+function toggle(id, on, rowValue, checkbox) {
+  if (on) {
+    const qty = positiveInteger(rowValue);
+    if (qty === null) {
+      checkbox.checked = false;
+      toast('数量必须是正整数，未加入选择', 'err');
+      return;
+    }
+    const it = catalog().find(x => x.id === id);
+    ROW_QTY.set(id, qty);
+    SELECTED.set(id, { id, name:it.name, type: it.type, count: qty });
+  }
+  else {
+    const selected = SELECTED.get(id);
+    if (selected) ROW_QTY.set(id, selected.count);
+    SELECTED.delete(id);
+  }
+  updateSelInfo();
+}
+function setQty(id, v, input) {
+  const qty = positiveInteger(v);
+  if (qty === null) {
+    input.value = SELECTED.get(id)?.count ?? ROW_QTY.get(id) ?? 1;
+    toast('数量必须是正整数', 'err');
+    return;
+  }
+  ROW_QTY.set(id, qty);
+  const s = SELECTED.get(id); if (s) s.count = qty;
+  updateSelInfo();
+}
+function selectVisible(on) {
+  const qty = on ? readBulkQty() : null;
+  if (on && qty === null) return;
+  filtered().forEach(i => {
+    if (on) {
+      const count = uniqueItem(i.type) ? 1 : ROW_QTY.get(i.id) ?? qty;
+      ROW_QTY.set(i.id, count);
+      SELECTED.set(i.id, {id:i.id, name:i.name, type:i.type, count});
+    }
+    else { const selected = SELECTED.get(i.id); if (selected) ROW_QTY.set(i.id, selected.count); SELECTED.delete(i.id); }
+  });
+  renderItems();
+}
+function selectEverything() {
+  const qty = readBulkQty();
+  if (qty === null) return;
+  ALL_ITEMS.forEach(i => { ROW_QTY.set(i.id, qty); SELECTED.set(i.id, { id: i.id, name:i.name, type: i.type, count: uniqueItem(i.type) ? 1 : qty }); });
+  renderItems();
+  toast('已选中全部 ' + ALL_ITEMS.length + ' 件物品', 'ok');
+}
+function setAllQty() {
+  const qty = readBulkQty();
+  if (qty === null) return;
+  SELECTED.forEach(s => { if (uniqueItem(s.type)) return; s.count = qty; ROW_QTY.set(s.id, qty); });
+  renderItems();
+}
+function updateSelInfo() {
+  const selected = [...SELECTED.values()];
+  document.getElementById('selInfo').textContent = '已选 ' + itemsPreview(selected);
+  renderBasket(selected);
+  const ruleItems = RULE_ITEMS.length ? RULE_ITEMS : selected;
+  document.getElementById('rItemsInfo').textContent = '附件：' + itemsPreview(ruleItems);
+}
+
+// ---------- 发送 ----------
+function currentMode() {
+  const el = document.querySelector('input[name=mode]:checked');
+  return el ? el.value : 'grant';
+}
+
+async function sendMail() {
+  const uid = document.getElementById('uid').value;
+  const items = [...SELECTED.values()].map(({id,type,count}) => ({id,type,count}));
+  if (!uid) return toast('请先选择目标账号','err');
+  if (!items.length) return toast('请先勾选物品', 'err');
+  if (items.some(i => positiveInteger(i.count) === null)) return toast('附件数量必须是正整数', 'err');
+  try {
+    const fields = deliveryFields();
+    if (!await confirmAction(accountLabel(uid) + '\n' + (fields.mode === 'mail' ? '邮箱投递：' : '直接发放：') + itemsPreview(items))) return;
+    const j = await api('/api/send', {method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({uid:Number(uid), ...fields, items})});
+    if (j.mode === 'mail') {
+      toast('已投递到邮箱：邮件 ' + j.mailId + '，附件 ' + itemsPreview(items)
+          + operationNotice(j, uid), 'ok');
+      loadMails();
+    } else {
+      toast('已直接发放 ' + itemsPreview(items) + '。' + operationNotice(j, uid), 'ok');
+    }
+  } catch (e) { toast('投递失败：' + e.message, 'err'); }
+}
+
+async function sendAll() {
+  const uid = document.getElementById('uid').value;
+  const count = readBulkQty();
+  if (count === null) return;
+  if (!uid || !ALL_ITEMS.length) return toast('请先选择账号并加载物资目录','err');
+  const total = (BigInt(ALL_ITEMS.length) * BigInt(count)).toString();
+  const mode = currentMode();
+  const tip = mode === 'mail' ? '投递到邮箱' : '直接发放';
+  if (!await confirmAction('确认把全部 ' + ALL_ITEMS.length + ' 种物品（每种 ' + count + ' 个，共 ' + total + ' 件）' + tip + '到这个账号？\n目标：' + accountLabel(uid))) return;
+  try {
+    const j = await api('/api/send-all', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ uid:Number(uid), count, mode,
+        ...deliveryFields() }) });
+    toast('已' + tip + '「全物品」，' + ALL_ITEMS.length + ' 种，共 ' + total + ' 件。' + operationNotice(j, uid), 'ok');
+    if (mode === 'mail') loadMails();
+  } catch (e) { toast('投递失败：' + e.message, 'err'); }
+}
+
+// ---------- 邮箱 ----------
+async function loadMails() {
+  const uid = document.getElementById('uid').value;
+  const request = ++MAIL_LOAD;
+  if (!uid) { byId('mailInfo').textContent = '请先选择目标账号'; return; }
+  byId('mailInfo').textContent = '正在读取邮箱…';
+  let j;
+  try { j = await api('/api/mails?uid=' + uid); }
+  catch (error) {
+    if (request === MAIL_LOAD) byId('mailInfo').textContent = '读取失败：' + error.message;
+    return;
+  }
+  if (request !== MAIL_LOAD || byId('uid').value !== uid) return;
+  document.getElementById('mailInfo').textContent = '邮箱共 ' + j.mails.length + ' 封';
+  document.getElementById('mailBox').style.display = 'block';
+  document.getElementById('mailRows').innerHTML = j.mails.map(m =>
+    `<tr><td>${escapeHtml(m.subject || '(无主题)')}</td>
+     <td><span class="pill">${Number(m.state) === 1 ? '已领取' : m.expireAt && m.expireAt < Date.now()/1000 ? '已过期' : '未领取'}</span></td>
+     <td>${Number(m.itemCount)} 种</td><td class="dim">${escapeHtml(m.tag || '手动投递')}</td></tr>`).join('');
+}
+async function clearMails() {
+  const uid = document.getElementById('uid').value;
+  if (!uid) return toast('请先选择目标账号','err');
+  if (!await confirmAction('清空该账号邮箱（包括未领取附件）？\n目标：' + accountLabel(uid))) return;
+  const j = await api('/api/mails/clear', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ uid:Number(uid) }) });
+  toast('已清空' + operationNotice(j, uid), 'ok'); loadMails();
+}
+
+// ---------- 规则 ----------
+async function loadRules() {
+  const request = ++RULE_LOAD;
+  const j = await api('/api/rules');
+  if (request !== RULE_LOAD) return;
+  RULES = j.rules || [];
+  document.getElementById('tickInfo').textContent =
+    '定时器最近一次检查：' + ((j.lastTick && j.lastTick.at) || '尚未') +
+    '（' + ((j.lastTick && j.lastTick.result) || '') + '）';
+  document.getElementById('rules').innerHTML = RULES.map((r,index) => `
+    <div class="rule">
+      <div class="t">
+        <b>${escapeHtml(r.name || r.id)}</b>
+        <span class="pill">${escapeHtml(r.time)}</span>
+      </div>
+      <div class="meta">附件 ${itemsPreview(r.items||[])} · 目标 ${(r.uids||[]).length} 个账号 ·
+        方式 ${r.mode === 'mail' ? '邮箱' : '直接发放'} ·
+        启用 ${r.enabled ? '是' : '否'} · 上次 ${escapeHtml(r.lastRun || '未执行')} ${r.lastResult ? '· ' + escapeHtml(r.lastResult) : ''}</div>
+      <div class="row" style="margin-top:6px">
+        <button onclick="editRule(RULES[${index}].id)">编辑</button>
+        <button onclick="runRule(RULES[${index}].id)">立即执行</button>
+        <button class="danger" onclick="delRule(RULES[${index}].id)">删除</button>
+      </div>
+    </div>`).join('') || '<div class="dim">还没有规则</div>';
+}
+
+function fillRuleItemsFromSelection() {
+  if (!SELECTED.size) return toast('先在物资目录勾选物品', 'err');
+  RULE_ITEMS = [...SELECTED.values()].map(s => ({ ...s }));
+  document.getElementById('rItemsInfo').textContent = '附件：' + itemsPreview(RULE_ITEMS) + '（来自当前勾选）';
+}
+
+function retargetRule() {
+  if (!byId('uid').value) return toast('请先选择目标账号','err');
+  RULE_UID = [Number(byId('uid').value)];
+  byId('rUids').checked = false;
+  byId('ruleTarget').textContent = '指定目标：' + RULE_UID[0];
+}
+
+function resetRuleForm() {
+  EDIT_RULE_ID = null; RULE_ITEMS = [];
+  document.getElementById('rName').value = '';
+  document.getElementById('rTime').value = '04:00';
+  document.getElementById('rSubject').value = '';
+  document.getElementById('rContent').value = '';
+  byId('rUids').checked = false;
+  byId('rEnabled').checked = true;
+  RULE_UID = null; byId('ruleTarget').textContent = '';
+  byId('retarget').hidden = true;
+  document.querySelector('input[name=rmode][value=grant]').checked = true;
+  updateSelInfo();
+
+}
+
+function editRule(id) {
+  const r = RULES.find(x => x.id === id); if (!r) return;
+  EDIT_RULE_ID = id; RULE_ITEMS = (r.items || []).map(x => ({ ...x, count: x.count === undefined ? 1 : x.count }));
+  document.getElementById('rName').value = r.name || '';
+  document.getElementById('rTime').value = r.time || '04:00';
+  document.getElementById('rSubject').value = r.subject || '';
+  document.getElementById('rContent').value = r.content || '';
+  RULE_UID = (r.uids || []).map(Number);
+  byId('retarget').hidden = false;
+  byId('rUids').checked = false;
+  byId('rEnabled').checked = r.enabled !== false;
+  byId('ruleTarget').textContent = '保留原目标：' + RULE_UID.join(', ') + '（勾选全部可覆盖）';
+  document.querySelector(r.mode === 'mail' ? 'input[name=rmode][value=mail]' : 'input[name=rmode][value=grant]').checked = true;
+  document.getElementById('rItemsInfo').textContent = '附件：' + itemsPreview(RULE_ITEMS);
+  byId('rName').focus();
+}
+
+async function saveRule() {
+  const items = RULE_ITEMS.length ? RULE_ITEMS : [...SELECTED.values()];
+  if (!items.length) return toast('规则没有附件物品：先勾选物品并点「用当前勾选的物品填充」', 'err');
+  if (items.some(i => positiveInteger(i.count === undefined ? 1 : i.count) === null)) {
+    return toast('规则附件数量必须是正整数', 'err');
+  }
+  const all = document.getElementById('rUids').checked;
+  const uids = all ? ACCOUNTS.map(a => Number(a.uid)) : RULE_UID || [Number(byId('uid').value)];
+  if (!uids.length || uids.some(uid => !Number.isSafeInteger(uid) || uid <= 0) || !byId('rTime').value) return toast('请核对规则目标及执行时间','err');
+  const rule = {
+    id: EDIT_RULE_ID, name: document.getElementById('rName').value || '每日补给',
+    time: document.getElementById('rTime').value, enabled: byId('rEnabled').checked, uids, items:items.map(({id,type,count})=>({id,type,count})),
+    subject: document.getElementById('rSubject').value || '每日补给',
+    content: document.getElementById('rContent').value || '',
+    sender: RULES.find(rule=>rule.id===EDIT_RULE_ID)?.sender || 'system',
+    expireDays: RULES.find(rule=>rule.id===EDIT_RULE_ID)?.expireDays ?? 30,
+    mode: (document.querySelector('input[name=rmode]:checked') || {}).value || 'grant'
+  };
+  try {
+    if (!await confirmAction('保存规则：' + rule.name + ' · ' + rule.time + (rule.mode === 'mail' ? ' 邮箱' : ' 直发') + '\n目标 UID：' + uids.join(', '))) return;
+    await api('/api/rules', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ rule }) });
+    toast('规则已保存：每天 ' + rule.time + ' 投递 ' + itemsPreview(items) + ' 物品给 ' + uids.length +
+          ' 个账号（' + (rule.mode === 'mail' ? '邮箱投递' : '直接发放') + '）', 'ok');
+    resetRuleForm(); loadRules();
+  } catch (e) { toast('保存失败：' + e.message, 'err'); }
+}
+
+async function delRule(id) {
+  if (!await confirmAction('删除该规则？')) return;
+  await api('/api/rules/delete', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id }) });
+  if (EDIT_RULE_ID === id) resetRuleForm();
+  loadRules();
+}
+async function runRule(id) {
+  const rule = RULES.find(entry => entry.id === id);
+  if (!rule || !await confirmAction('立即执行 ' + rule.name + (rule.mode === 'mail' ? '（邮箱）' : '（直发）') + '\n目标 UID：' + rule.uids.join(', '))) return;
+  try { const j = await api('/api/rules/run', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id }) });
+        toast('已立即投递给 uid: ' + j.sentTo.join(', '), 'ok'); loadMails(); }
+  catch (e) { toast('执行失败：' + e.message, 'err'); }
+}
+
+// ---------- 精二券 ----------
+function resetEliteVouchers(uid) {
+  ELITE_VOUCHER_TARGET = uid;
+  ELITE_VOUCHER_DATA = null;
+  ++ELITE_VOUCHER_LOAD_ID;
+  document.getElementById('eliteVoucherChar').replaceChildren(new Option(uid ? '请刷新可用券' : '请先选择目标账号', ''));
+  document.getElementById('eliteVoucherItem').replaceChildren(new Option('按干员星级匹配精二券', ''));
+  document.getElementById('useEliteVoucherButton').disabled = true;
+  document.getElementById('eliteVoucherInfo').textContent = uid ? '正在核对该账号持有的券与干员…' : '请先选择目标账号。';
+}
+
+async function loadEliteVouchers() {
+  const uid = document.getElementById('uid').value;
+  resetEliteVouchers(uid);
+  if (!uid) return;
+  const requestId = ++ELITE_VOUCHER_LOAD_ID;
+  try {
+    const j = await api('/api/vouchers/elite-ii?uid=' + encodeURIComponent(uid));
+    if (requestId !== ELITE_VOUCHER_LOAD_ID || document.getElementById('uid').value !== uid) return;
+    if (String(j.uid) !== uid) throw new Error('返回账号与所选目标不一致，请刷新');
+    ELITE_VOUCHER_DATA = j;
+    const characters = j.characters || [], vouchers = j.vouchers || [];
+    document.getElementById('eliteVoucherChar').replaceChildren(
+      new Option(characters.length ? '请选择干员' : '暂无适配干员', ''),
+      ...characters.map(c => new Option(c.name + ' · ' + c.star + ' 星 · 精英 ' + c.phase + ' 阶', String(c.charInstId))));
+    document.getElementById('eliteVoucherInfo').textContent = vouchers.length
+      ? '可用券：' + vouchers.map(v => v.name + '（' + v.star + ' 星）' + v.count + ' 张').join('；')
+        + (characters.length ? '。请选择要提升的干员。' : '。该账号没有尚未精二的适配干员。')
+      : '该账号没有可用的精二券。';
+    selectEliteVoucher();
+  } catch (e) {
+    if (requestId === ELITE_VOUCHER_LOAD_ID && document.getElementById('uid').value === uid) {
+      document.getElementById('eliteVoucherInfo').textContent = '读取精二券失败：' + e.message;
+    }
+  }
+}
+
+function selectEliteVoucher() {
+  const uid = document.getElementById('uid').value;
+  const instance = document.getElementById('eliteVoucherChar').value;
+  const data = ELITE_VOUCHER_DATA;
+  const character = data && String(data.uid) === uid
+    ? (data.characters || []).find(c => String(c.charInstId) === instance) : null;
+  const voucher = character ? (data.vouchers || []).find(v => v.id === character.itemId && v.star === character.star) : null;
+  document.getElementById('eliteVoucherItem').replaceChildren(new Option(
+    voucher ? voucher.name + ' · 剩余 ' + voucher.count + ' 张' : '按干员星级匹配精二券', voucher ? voucher.id : ''));
+  document.getElementById('useEliteVoucherButton').disabled = !voucher || ELITE_VOUCHER_USING;
+}
+
+async function useEliteVoucher() {
+  if (ELITE_VOUCHER_USING) return;
+  const uid = document.getElementById('uid').value;
+  const instance = document.getElementById('eliteVoucherChar').value;
+  const itemId = document.getElementById('eliteVoucherItem').value;
+  const data = ELITE_VOUCHER_DATA;
+  const character = data && String(data.uid) === uid
+    ? (data.characters || []).find(c => String(c.charInstId) === instance && c.itemId === itemId) : null;
+  const voucher = character ? (data.vouchers || []).find(v => v.id === itemId && v.star === character.star) : null;
+  if (!uid || !character || !voucher) return toast('请先选择目标账号、干员及适配精二券', 'err');
+  if (!await confirmAction('目标：' + accountLabel(uid) + '\n将 ' + character.name + ' 提升至精英二阶 1 级，消耗 1 张「' + voucher.name + '」。\n操作完成后请在游戏内重新登录。')) return;
+  ELITE_VOUCHER_USING = true;
+  document.getElementById('useEliteVoucherButton').disabled = true;
+  try {
+    const j = await api('/api/vouchers/elite-ii/use', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({uid:Number(uid), charInstId:character.charInstId, itemId})});
+    toast('已将 ' + character.name + ' 提升至精英二阶 1 级，消耗 1 张「' + voucher.name + '」。'
+        + moduleBackupNotice(j) + operationNotice(j, uid), 'ok');
+    await loadEliteVouchers();
+  } catch (e) { toast('使用精二券失败：' + e.message, 'err'); }
+  finally { ELITE_VOUCHER_USING = false; selectEliteVoucher(); }
+}
+
+// ---------- 干员 ----------
+async function grantAllChars() {
+  const uid = document.getElementById('uid').value;
+  if (!await confirmAction('把全部可发放干员补进这个账号？（已有的会跳过）\n目标：' + accountLabel(uid))) return;
+  toast('正在发放，请稍候…');
+  try {
+    const j = await api('/api/chars/grant-all', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ uid:Number(uid) }) });
+    toast('全干员完成：新增 ' + j.added + ' 名，账号现有 ' + j.total + ' 名干员。' + operationNotice(j, uid), 'ok');
+    loadCharState();
+  } catch (e) { toast('发放失败：' + e.message, 'err'); }
+}
+
+async function maxAllChars() {
+  const uid = document.getElementById('uid').value;
+  const withModules = document.getElementById('chkModules').checked;
+  const tip = withModules ? '\n同时将模组升至各自配置的合法最高等级；阿米娅仅处理已有形态。' : '';
+  if (!await confirmAction('把该账号已持有的干员全部练满？（满级/满潜/专三/满信赖）' + tip + '\n目标：' + accountLabel(uid))) return;
+  toast('正在满练，请稍候…');
+  try {
+    const j = await api('/api/chars/max', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ uid:Number(uid), withModules }) });
+    toast('满练完成：处理 ' + j.trained + ' 名干员（账号共 ' + j.total + ' 名）'
+        + '\n基建数据：补 ' + (j.addedBuilding||0) + ' / 清 ' + (j.prunedBuilding||0)
+        + moduleBackupNotice(j) + operationNotice(j, uid), 'ok');
+  } catch (e) { toast('满练失败：' + e.message, 'err'); }
+}
+
+async function repairModules() {
+  const uid = document.getElementById('uid').value;
+  if (!await confirmAction('修复该账号的模组数据？\n保留有效模组，纠正归属与等级。阿米娅仅处理已有形态。\n目标：' + accountLabel(uid))) return;
+  try {
+    const j = await api('/api/chars/repair-modules', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ uid:Number(uid) }) });
+    toast('已修复 ' + j.repaired + ' 名干员的模组数据（账号共 ' + j.total + ' 名）。'
+        + moduleBackupNotice(j) + operationNotice(j, uid), 'ok');
+  } catch (e) { toast('修复失败：' + e.message, 'err'); }
+}
+
+function moduleBackupNotice(result) {
+  return result.backup ? '\n备份：' + result.backup : '';
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function resetSkins(uid) {
+  SKIN_TARGET = uid;
+  SKINS = [];
+  ++SKIN_LOAD_ID;
+  document.getElementById('skinRows').replaceChildren();
+  document.getElementById('skinInfo').textContent = uid ? '正在读取该账号的时装…' : '请先选择目标账号。';
+}
+
+async function loadSkins() {
+  const uid = document.getElementById('uid').value;
+  if (!uid) { resetSkins(''); return; }
+  const requestId = ++SKIN_LOAD_ID;
+  SKIN_TARGET = uid;
+  document.getElementById('skinInfo').textContent = '正在读取该账号的时装…';
+  try {
+    const j = await api('/api/skins?uid=' + encodeURIComponent(uid));
+    if (requestId !== SKIN_LOAD_ID || document.getElementById('uid').value !== uid) return;
+    if (String(j.uid) !== uid) throw new Error('返回账号与所选目标不一致，请刷新');
+    SKINS = j.skins || [];
+    if (byId('typeFilter').value === 'CHAR_SKIN') renderItems();
+    renderSkins();
+  } catch (e) {
+    if (requestId === SKIN_LOAD_ID && document.getElementById('uid').value === uid) {
+      document.getElementById('skinInfo').textContent = '读取时装失败：' + e.message;
+    }
+  }
+}
+
+function filteredSkins() {
+  const q = document.getElementById('skinQuery').value.trim().toLowerCase();
+  const state = document.getElementById('skinOwnedFilter').value;
+  return SKINS.filter(s => (state === 'all' || (state === 'owned') === !!s.owned) &&
+    (!q || [s.charName, s.skinName, s.charId, s.skinId].some(v => String(v || '').toLowerCase().includes(q))));
+}
+
+function renderSkins() {
+  const list = filteredSkins(), shown = list.slice(0, 700);
+  const owned = SKINS.reduce((n, s) => n + (s.owned ? 1 : 0), 0);
+  document.getElementById('skinInfo').textContent = SKINS.length
+    ? '已拥有 ' + owned + ' / ' + SKINS.length + ' 件；当前显示 ' + shown.length + ' 件' + (list.length > shown.length ? '（结果较多，请继续搜索）' : '') + '。'
+    : (SKIN_TARGET ? '该数据表没有可解锁的时装。' : '请先选择目标账号。');
+  document.getElementById('skinRows').innerHTML = shown.map(s => `<tr>
+    <td>${escapeHtml(s.charName)}</td><td>${escapeHtml(s.skinName)}</td><td><code>${escapeHtml(s.skinId)}</code></td>
+    <td>${escapeHtml(s.obtainApproach || '—')}</td><td>${s.owned ? '<span class="pill">已拥有</span>' : `<button ${SKINS_UNLOCKING ? 'disabled' : ''} data-skin-id="${escapeHtml(s.skinId)}" onclick="unlockSkins([this.dataset.skinId])">解锁</button>`}</td>
+  </tr>`).join('');
+}
+
+async function unlockSkins(skinIds, confirmed = false) {
+  const uid = document.getElementById('uid').value;
+  if (!uid || !Array.isArray(skinIds) || !skinIds.length || SKINS_UNLOCKING) return;
+  if (!confirmed && !await confirmAction(accountLabel(uid) + '\n解锁时装：' + skinIds[0])) return;
+  SKINS_UNLOCKING = true;
+  renderSkins();
+  try {
+    const j = await api('/api/skins/unlock', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({uid:Number(uid), skinIds})});
+    toast('时装解锁完成：新增 ' + j.unlocked + ' 件，已拥有 ' + j.alreadyOwned + ' 件。'
+      + moduleBackupNotice(j) + operationNotice(j, uid), 'ok');
+    await loadSkins();
+  } catch (e) { toast('时装解锁失败：' + e.message, 'err'); }
+  finally { SKINS_UNLOCKING = false; renderSkins(); }
+}
+
+async function unlockAllSkins() {
+  const uid = document.getElementById('uid').value;
+  const pending = SKINS.filter(s => !s.owned);
+  if (!uid) return toast('请先选择目标账号', 'err');
+  if (!pending.length) return toast('该账号已拥有目录中的全部时装。', 'ok');
+  if (!await confirmAction('为 ' + accountLabel(uid) + ' 解锁当前表中 ' + pending.length + ' 件尚未拥有的合法时装？\n已有拥有状态和取得时间会保留，不会切换穿戴。')) return;
+  await unlockSkins(pending.map(s => s.skinId), true);
+}
+
+async function maxModules() {
+  const uid = document.getElementById('uid').value;
+  if (!await confirmAction('将该账号已持有干员的模组升至各自配置的合法最高等级？\n只改模组，不改干员训练。阿米娅仅处理已有形态。\n目标：' + accountLabel(uid))) return;
+  toast('正在升级模组，请稍候…');
+  try {
+    const j = await api('/api/chars/max-modules', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ uid:Number(uid) }) });
+    toast('模组满级完成：处理 ' + j.maxed + ' 名干员（账号共 ' + j.total + ' 名）。'
+        + moduleBackupNotice(j) + operationNotice(j, uid), 'ok');
+  } catch (e) { toast('模组升级失败：' + e.message, 'err'); }
+}
+
+async function clearModules() {
+  const uid = document.getElementById('uid').value;
+  if (!await confirmAction('将该账号全部干员的模组退空？\n这会清除模组解锁、等级与装备选择，用于异常时救场。\n目标：' + accountLabel(uid))) return;
+  try {
+    const j = await api('/api/chars/clear-modules', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ uid:Number(uid) }) });
+    toast('已退空 ' + j.cleared + ' 名干员的模组（账号共 ' + j.total + ' 名）。'
+        + moduleBackupNotice(j) + operationNotice(j, uid), 'ok');
+  } catch (e) { toast('模组退空失败：' + e.message, 'err'); }
+}
+
+async function pruneBadChars() {
+  const uid = document.getElementById('uid').value;
+  if (!await confirmAction('剔除该账号里不该持有的干员？（isNotObtainable 占位角色会让客户端崩）\n目标：' + accountLabel(uid))) return;
+  try {
+    const j = await api('/api/chars/prune-bad', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ uid:Number(uid) }) });
+    toast('已剔除 ' + j.removed + ' 名异常干员，剩余 ' + j.total + ' 名。' + operationNotice(j, uid), 'ok');
+  } catch (e) { toast('清理失败：' + e.message, 'err'); }
+}
+
+async function loadCharState() {
+  try {
+    const j = await api('/api/state');
+    document.getElementById('charTotal').textContent = j.chars ?? '?';
+    document.getElementById('charInfo').textContent = '可发放干员 ' + (j.chars ?? '?') + ' 名';
+  } catch (e) { /* 忽略 */ }
+}
+
+// ---------- 启动 ----------
+(async function () {
+  await Promise.all([loadAccounts(), loadItems(), loadRules(), loadCharState()].map(task => task.catch(error => toast(error.message,'err'))));
+  setInterval(loadState, 20000);
+})();
+</script>
+</body>
+</html>
