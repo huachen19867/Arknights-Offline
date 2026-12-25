@@ -29,7 +29,7 @@ APP = HOME / "app"
 def find_client():
     roots = [ROOT, ROOT.parent]
     if os.getenv("ARK_CLIENT_DIR"):
-        roots.insert(0, Path(os.environ["ARK_CLIENT_DIR"]))
+        return locate([Path(os.environ["ARK_CLIENT_DIR"])])
     for hive in (winreg.HKEY_CURRENT_USER, winreg.HKEY_LOCAL_MACHINE):
         for key in (r"Software\Microsoft\Windows\CurrentVersion\Uninstall",
                     r"Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall"):
@@ -45,6 +45,10 @@ def find_client():
                             continue
             except OSError:
                 continue
+    return locate(roots)
+
+
+def locate(roots):
     for root in roots:
         if not root.is_absolute() or str(root).startswith("\\\\"):
             continue
@@ -210,7 +214,7 @@ def profile(keys):
         return uid
 
 
-def services(config, check):
+def services(config, check, client=None):
     check_ports()
     keys = configure(config)
     env = {k: v for k, v in os.environ.items() if not k.upper().startswith("ARK_")}
@@ -247,8 +251,11 @@ def services(config, check):
         shutil.copytree(ROOT / "gm", APP / "gm", dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("*.pyc", "__pycache__", "backups", "state.json",
                                                       "rules.json", "runtime", "*.log"))
+        if client:
+            env["ARK_CLIENT_DIR"] = str(client)
         start("shim", python_service("shim", "--listen", str(API), "--upstream", f"http://{HOST}:{JAVA}"),
               [API], APP)
+        env.pop("ARK_CLIENT_DIR", None)
         uid = profile(keys)
         start("gm", python_service("server", "--port", str(GM), "--no-scheduler"), [GM], APP)
         accounts = request(GM, "/api/accounts")["accounts"]
@@ -289,9 +296,14 @@ def main():
         del sys.argv[1:3]
         runpy.run_module(module, run_name="__main__")
         return
-    guard_children()
+    sys.path.insert(0, str(ROOT))
+    from gm.clientassets import inspect_install
     client = find_client()
-    print("已识别 PC 客户端（仅读取安装位置）" if client else "未找到 PC 客户端，仍可运行独立后台")
+    usable, message = inspect_install(client)
+    print(message, "（只读检查，不启动游戏或切换登录）")
+    if "--client-only" in sys.argv:
+        sys.exit(0 if usable else 2)
+    guard_children()
     HOME.mkdir(parents=True, exist_ok=True)
     with (HOME / "launcher.lock").open("a+b") as lock:
         try:
@@ -299,7 +311,7 @@ def main():
         except OSError as exc:
             raise RuntimeError("已有一个启动器正在运行") from exc
         check_ports()
-        services(prepare(), "--check" in sys.argv)
+        services(prepare(), "--check" in sys.argv, client if usable else None)
 
 
 if __name__ == "__main__":

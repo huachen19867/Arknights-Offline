@@ -5,7 +5,7 @@ Use only when constructing a NEW gold map, never to reroll a saved map.
 """
 from functools import lru_cache
 import hashlib
-from pathlib import Path
+from . import clientassets
 import re
 
 # These exact DLC level IDs reached battle rewards in the 2026-11-04 local
@@ -25,30 +25,17 @@ def installed_bundle_path(level_id):
     if not isinstance(level_id, str):
         return None
     level = level_id.replace('\\', '/').lower()
-    if (not level.startswith('obt/roguelike/ro6/')
-            or any(part in ('', '.', '..') for part in level.split('/'))):
+    if not re.fullmatch(r'obt/roguelike/ro6/(?:[a-z0-9_-]+/)*[a-z0-9_-]+', level):
         return None
-    data = Path(__file__).resolve().parents[1] / 'client/Arknights/Arknights_Data'
-    relative = Path('scenes') / level / (level.rsplit('/', 1)[-1] + '.ab')
-    for root in (data / 'PersistentData/Bundles', data / 'StreamingAssets/AB/Windows'):
-        path = root / relative
-        if not path.is_file():
-            continue
-        try:
-            with path.open('rb') as stream:
-                return path if stream.read(8).startswith(b'UnityFS') else None
-        except OSError:
-            return None
-    return None
+    relative = 'scenes/' + level + '/' + level.rsplit('/', 1)[-1] + '.ab'
+    return clientassets.scene_path(clientassets.configured(), relative)
 
 
 def _scene_file_exists(level_id):
     """Distinguish a missing variant from a present but unreadable bundle."""
     level = level_id.replace('\\', '/').lower()
-    data = Path(__file__).resolve().parents[1] / 'client/Arknights/Arknights_Data'
-    relative = Path('scenes') / level / (level.rsplit('/', 1)[-1] + '.ab')
-    return any((root / relative).exists() for root in
-               (data / 'PersistentData/Bundles', data / 'StreamingAssets/AB/Windows'))
+    relative = 'scenes/' + level + '/' + level.rsplit('/', 1)[-1] + '.ab'
+    return clientassets.scene_path(clientassets.configured(), relative, exists_only=True) is not None
 
 
 @lru_cache(maxsize=256)
